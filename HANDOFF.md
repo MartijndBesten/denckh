@@ -8,6 +8,8 @@ beslissingen, open punten en de volgende stappen. **Bijwerken aan het eind van e
 
 ---
 
+**Afronding Denckh. 2.0 (08-12-2026, B-105):** App Store-links voor OKKIE., Raadkoord. en Bijbelreis komen uit de centrale catalogus (veld `appStore`, gecontroleerd via de App Store op 08-12) en staan op de portfoliokaarten en de drie casepagina's (`ProjectCase projectId`). Portfoliokaarten laden een kleinere beeldvariant (`-720.webp`, srcset). Logolink: toegankelijke naam bevat nu de zichtbare tekst. Lighthouse live vóór de wijziging: prestaties 96–98, toegankelijkheid/best practices/SEO 100. E2E 271/271.
+
 ## Huidige stand
 
 **Tijd.-productpagina (B-105, voorstel, 2026-12-08).** Branch `claude/tijd-productpagina`: `/tijd/`, `/tijd/privacy/`, `/tijd/voorwaarden/`. Lint, typecheck en build groen; mobiel (390 px) en desktop gecontroleerd op overflow en leesbaarheid. Open: echte app-schermafbeeldingen (komen uit de Tijd.-schermenbuild met fictieve gegevens), definitieve privacy/voorwaarden en store-links zodra de apps bestaan, akkoord om te mergen.

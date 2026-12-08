@@ -1,5 +1,5 @@
 // Het openbare portfolio. De gegevens komen uit src/data/projecten.json: een gecontroleerde export met alleen
-// vrijgegeven velden uit de besloten projectcatalogus (repo denckh-instagram, tools/catalogus-export.mjs).
+// vrijgegeven velden uit de besloten projectcatalogus (repo denckh-instagram, tools/catalogus.mjs).
 // Niet met de hand bewerken: wijzig de catalogus en draai de export opnieuw.
 import data from "@/data/projecten.json";
 
@@ -17,6 +17,8 @@ export type Project = {
   /** Alleen bij werk dat nog niet af of algemeen beschikbaar is. */
   status?: string;
   url?: string;
+  /** Gecontroleerde pagina in de App Store. */
+  appStore?: string;
   urlLabel?: string;
   /** Eigen pagina op denckh.nl. */
   pagina?: string;

@@ -3,7 +3,6 @@
 // Het portfolio als kaarten, te filteren op de vier soorten werk. Eén component voor de homepage (een selectie)
 // en /projecten/ (alles). Beelden zijn echte schermafbeeldingen; waar geen beeld getoond mag worden staat een
 // schematische vorm in dezelfde lijn als de rest van de site.
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { linePath } from "@/lib/ink/geometry";
@@ -35,7 +34,9 @@ function Kaart({ p, eager }: { p: Project; eager: boolean }) {
   const beeld = (
     <div className={`pf-card__beeld${p.beeld ? "" : " pf-card__beeld--vorm"}`}>
       {p.beeld
-        ? <Image src={p.beeld.src} alt={p.beeld.alt} width={1200} height={750} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 400px" loading={eager ? "eager" : "lazy"} />
+        // Statische export zonder beeldoptimalisatie: daarom zelf een kleinere variant (-720) naast het origineel aanbieden.
+        // eslint-disable-next-line @next/next/no-img-element
+        ? <img src={p.beeld.src} srcSet={`${p.beeld.src.replace(/\.webp$/, "-720.webp")} 720w, ${p.beeld.src} 1200w`} alt={p.beeld.alt} width={1200} height={750} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 400px" loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : "auto"} />
         : <Vorm vorm={p.vorm ?? "website"} />}
     </div>
   );
@@ -49,6 +50,7 @@ function Kaart({ p, eager }: { p: Project; eager: boolean }) {
       <p className="case__links">
         {p.pagina && <Link className="link-draw" href={p.pagina}>Bekijk het project<span className="visually-hidden"> {p.naam}</span></Link>}
         {p.url && <a className="link-draw" href={p.url} rel="noopener">{p.urlLabel ?? p.url.replace(/^https:\/\//, "").replace(/\/$/, "")}</a>}
+        {p.appStore && <a className="link-draw" href={p.appStore} rel="noopener">App Store<span className="visually-hidden"> – {p.naam} voor de iPhone</span></a>}
       </p>
     </li>
   );

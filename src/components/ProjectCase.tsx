@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Header";
+import { PROJECTEN } from "@/lib/projecten";
 
 // Projectpagina met echte schermafbeeldingen (B-085). Zelfde opbouw als /projecten/deegh/: idee, Denckh, vorm.
 export type Shot = { src: string; alt: string; width: number; height: number; /** Liggend beeld (desktop) in plaats van een telefoonscherm. */ breed?: boolean };
@@ -16,11 +17,14 @@ export type ProjectCaseProps = {
   shots: Shot[];
   link: { label: string; href: string };
   /** Zelf proberen: een directe route naar de werkende versie. */
+  /** Id uit de projectcatalogus: toont de gecontroleerde App Store-link als die er is. */
+  projectId?: string;
   probeer?: { titel: string; tekst: string; label: string; href: string };
   source: string;
 };
 
-export function ProjectCase({ eyebrow, title, lead, facts, parts, made, shots, link, probeer, source }: ProjectCaseProps) {
+export function ProjectCase({ eyebrow, title, lead, facts, parts, made, shots, link, probeer, projectId, source }: ProjectCaseProps) {
+  const appStore = projectId ? PROJECTEN.find((p) => p.id === projectId)?.appStore : undefined;
   return (
     <main id="inhoud">
       <div className="section-shell case-page">
@@ -30,7 +34,7 @@ export function ProjectCase({ eyebrow, title, lead, facts, parts, made, shots, l
           <p className="eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           <p>{lead}</p>
-          <p className="case__links"><a className="link-draw" href={link.href} rel="noopener">{link.label} →</a></p>
+          <p className="case__links"><a className="link-draw" href={link.href} rel="noopener">{link.label} →</a>{appStore && <a className="link-draw" href={appStore} rel="noopener">Download in de App Store →</a>}</p>
         </header>
         <div className="case-page__shots">
           {shots.map((s) => (

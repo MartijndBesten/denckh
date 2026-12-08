@@ -21,7 +21,8 @@
         "src": "/images/projecten/raadkoord-home.webp",
         "alt": "Startpagina van raadkoord.nl: Samen muziek raden, één lied tegelijk, met een telefoon waarop muziekquiz en muziekbingo te kiezen zijn."
       },
-      "uitgelicht": true
+      "uitgelicht": true,
+      "appStore": "https://apps.apple.com/nl/app/raadkoord-muziekspel/id6831969106"
     },
     {
       "id": "bijbelreis",
@@ -36,7 +37,8 @@
         "src": "/images/projecten/bijbelreis-home.webp",
         "alt": "Startpagina van bijbelreis.nl: Op reis door de Bijbel, met knoppen voor verhalen, reis, wie is wie, tijdlijn, speurtocht en paspoort."
       },
-      "uitgelicht": true
+      "uitgelicht": true,
+      "appStore": "https://apps.apple.com/nl/app/bijbelreis/id6835958573"
     },
     {
       "id": "kerckh",
@@ -110,7 +112,8 @@
       "beeld": {
         "src": "/images/projecten/okkie-home.webp",
         "alt": "Startpagina van okkiedarts.nl: Elke pijl telt. Elke training ook, met een telefoon die een score van 85 punten toont."
-      }
+      },
+      "appStore": "https://apps.apple.com/nl/app/okkie-darttrainer/id6829301399"
     },
     {
       "id": "deegh",
