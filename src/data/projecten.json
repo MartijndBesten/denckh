@@ -184,6 +184,19 @@
       "vorm": "agenda"
     },
     {
+      "id": "strooizout",
+      "naam": "Strooizout voor de buurt",
+      "categorie": "Websites & merken",
+      "soort": "eigen project",
+      "kern": "Strooizout uit je eigen buurt.",
+      "tekst": "Een kleine webshop voor inwoners van Houten. Online bestellen, afhalen met een afhaalcode of laten bezorgen binnen de rondweg. Een buurtidee dat in korte tijd een werkende winkel werd.",
+      "url": "https://strooizouthouten.nl",
+      "beeld": {
+        "src": "/images/projecten/strooizout-home.webp",
+        "alt": "Startpagina van strooizouthouten.nl: Strooizout uit je eigen buurt, met een zak strooizout en een bestelblok voor afhalen of bezorgen."
+      }
+    },
+    {
       "id": "lichtpaneel",
       "naam": "Lichtpaneel",
       "categorie": "Slimme techniek & automatisering",
