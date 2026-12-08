@@ -423,7 +423,7 @@ const dotOffset = (p) => p.evaluate(() => { const n = document.querySelector(".f
 {
   const prices = { "Visual / eerste vorm": 125, "Presentatie": 195, "Prototype": 295, "Spel / spelconcept": 295, "Website": 295, "Interactieve uitleg / tool": 395, "Interactieve demo": 495, "Uitgebreidere website": 495, "Webshop": 595, "Uitgebreidere webshop": 795, "Iets zonder naam": 95 };
   const { p, ctx, errors } = await page(browser, { path: "prijzen/" });
-  check("prijzen: titel en beschrijving", (await p.title()) === "Prijzen · Denckh" && /€45/.test((await p.locator('meta[name="description"]').getAttribute("content")) ?? ""), await p.title());
+  check("prijzen: titel en beschrijving", (await p.title()) === "Prijzen: wat kost een website, app of tool? · Denckh" && /€45/.test((await p.locator('meta[name="description"]').getAttribute("content")) ?? ""), await p.title());
   check("prijzen: canonical", (await p.locator('link[rel="canonical"]').getAttribute("href")) === "https://denckh.nl/prijzen/");
   check("prijzen: kop", ((await p.locator("h1").textContent()) ?? "") === "Wat kan een idee kosten?");
   const rows = await p.locator(".fp__row").evaluateAll((els) => els.map((e) => ({ name: e.querySelector(".fp__name")?.textContent, price: e.querySelector(".fp__price")?.textContent?.replace(/\s+/g, " ").trim(), domain: !!e.querySelector(".fp__domain"), aside: e.querySelector(".fp__aside")?.textContent ?? "" })));
