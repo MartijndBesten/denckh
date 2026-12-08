@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Footer, Header } from "@/components/Header";
 
 // Projectpagina met echte schermafbeeldingen (B-085). Zelfde opbouw als /projecten/deegh/: idee, Denckh, vorm.
-export type Shot = { src: string; alt: string; width: number; height: number };
+export type Shot = { src: string; alt: string; width: number; height: number; /** Liggend beeld (desktop) in plaats van een telefoonscherm. */ breed?: boolean };
 export type ProjectCaseProps = {
   eyebrow: string;
   title: React.ReactNode;
@@ -15,10 +15,12 @@ export type ProjectCaseProps = {
   made?: string[];
   shots: Shot[];
   link: { label: string; href: string };
+  /** Zelf proberen: een directe route naar de werkende versie. */
+  probeer?: { titel: string; tekst: string; label: string; href: string };
   source: string;
 };
 
-export function ProjectCase({ eyebrow, title, lead, facts, parts, made, shots, link, source }: ProjectCaseProps) {
+export function ProjectCase({ eyebrow, title, lead, facts, parts, made, shots, link, probeer, source }: ProjectCaseProps) {
   return (
     <main id="inhoud">
       <div className="section-shell case-page">
@@ -32,9 +34,15 @@ export function ProjectCase({ eyebrow, title, lead, facts, parts, made, shots, l
         </header>
         <div className="case-page__shots">
           {shots.map((s) => (
-            <Image key={s.src} src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(max-width: 760px) 90vw, 360px" />
+            <Image key={s.src} src={s.src} alt={s.alt} width={s.width} height={s.height} className={s.breed ? "is-breed" : undefined} sizes={s.breed ? "(max-width: 760px) 92vw, 736px" : "(max-width: 760px) 90vw, 360px"} />
           ))}
         </div>
+        {probeer && (
+          <aside className="case-page__try" aria-label="Zelf proberen">
+            <p><strong>{probeer.titel}</strong>{probeer.tekst}</p>
+            <a href={probeer.href} rel="noopener">{probeer.label} →</a>
+          </aside>
+        )}
         {facts && (
           <div className="case-page__facts">
             <section><h2>Idee</h2><p>{facts.idee}</p></section>

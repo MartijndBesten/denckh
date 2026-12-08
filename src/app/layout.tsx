@@ -49,7 +49,7 @@ const organization = {
       email: "info@denckh.nl",
       address: { "@type": "PostalAddress", addressLocality: "Houten", addressRegion: "Utrecht", addressCountry: "NL" },
       areaServed: ["Houten", "Nieuwegein", "Utrecht", "Bunnik"],
-      knowsAbout: ["websites", "webshops", "apps", "automatiseren", "lichtsturing", "sensoren"],
+      knowsAbout: ["websites", "webshops", "apps", "interactieve spellen", "automatiseren", "lichtsturing", "sensoren"],
       sameAs: ["https://www.instagram.com/denckh.nl/"],
     },
     {

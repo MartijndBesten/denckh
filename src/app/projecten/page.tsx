@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "@/components/Header";
 import { DeeghCase, KofferCase, LoflijnCase, LyevCase, TclpCase } from "@/components/Cases";
-import { MoreWork } from "@/components/grammar/MoreWork";
+import { Portfolio } from "@/components/Portfolio";
+import { PROJECTEN } from "@/lib/projecten";
 
-const description = "Projecten van Denckh: webshops, een interactieve productuitleg, een spel, een website over hergebruik van verlichting, apps en kleinere vormen. Elk idee kreeg zijn eigen vorm.";
+const description = "Projecten van Denckh: websites en merken, apps en software, interactieve spellen en slimme techniek. Van Raadkoord. en Bijbelreis tot Kerckh., OKKIE. en Deegh.";
 
 export const metadata: Metadata = {
   title: "Projecten",
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Het volledige openbare portfolio (B-090). De projecten en "Ook gemaakt" stonden eerst op de homepage; de
-// componenten zijn verplaatst, niet opnieuw gebouwd. De homepage toont een selectie.
+// Het volledige openbare portfolio. Bovenaan alle projecten als kaarten per soort werk (B-103; gegevens uit de
+// export van de projectcatalogus), daaronder vijf projecten uitgewerkt met de lijnanimatie (B-090).
 export default function Projecten() {
   return (
     <main id="inhoud">
@@ -30,25 +31,25 @@ export default function Projecten() {
         <header className="price-page__header">
           <p className="eyebrow">projecten</p>
           <h1>Wat er al vorm kreeg.</h1>
-          <p>Een ambachtelijk product dat online moest, techniek die begrijpelijk moest worden, een kerk die een autowasdag organiseerde. Elk idee kreeg zijn eigen vorm. Scroll, en kijk hoe een lijn elk project wordt.</p>
+          <p>Websites en merken, apps en software, spellen en slimme techniek. Eigen producten die je vandaag kunt gebruiken, en werk voor anderen. Kies een soort werk, of scroll door alles.</p>
         </header>
       </div>
 
+      <section className="shell work-section" id="portfolio" aria-labelledby="portfolio-titel">
+        <h2 id="portfolio-titel" className="visually-hidden">Alle projecten</h2>
+        <Portfolio projecten={PROJECTEN} titel="Soort werk" />
+      </section>
+
       <section className="shell projects" id="projecten" aria-labelledby="uitgewerkt-titel">
-        <h2 id="uitgewerkt-titel" className="visually-hidden">Uitgewerkte projecten</h2>
+        <header className="projects__head">
+          <h2 id="uitgewerkt-titel">Van lijn tot vorm.</h2>
+          <p>Vijf projecten van dichtbij. Scroll, en kijk hoe een lijn elk project wordt.</p>
+        </header>
         <DeeghCase />
         <KofferCase />
         <LoflijnCase />
         <LyevCase />
         <TclpCase />
-      </section>
-
-      <section className="shell more-section" id="ook-gemaakt" aria-labelledby="ook-titel">
-        <header className="projects__head">
-          <h2 id="ook-titel">Ook gemaakt.</h2>
-          <p>Kleinere vormen, dezelfde manier van denken.</p>
-        </header>
-        <MoreWork />
       </section>
 
       <div className="shell"><Footer /></div>

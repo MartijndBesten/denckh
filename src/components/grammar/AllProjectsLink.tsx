@@ -13,8 +13,11 @@ import { useReducedMotion } from "@/lib/ink/useReducedMotion";
 
 // de vormen uit /projecten/ die niet op de homepage staan (zelfde tekeningen als daar)
 const STOPS: { shape: keyof typeof SHAPES; name: string }[] = [
+  { shape: "spel", name: "Raadkoord." },
+  { shape: "uitleg", name: "Bijbelreis" },
+  { shape: "gebouw", name: "Ter Plaatse" },
   { shape: "demo", name: "de demokoffer" },
-  { shape: "spel", name: "Loflijn" },
+  { shape: "prototype", name: "Loflijn" },
   { shape: "webshop", name: "LYEV." },
   { shape: "agenda", name: "Autowasdag Sionkerk" },
   { shape: "kerk", name: "Kerckh." },
