@@ -5,7 +5,7 @@ import { Kring, TijdBalk, TijdVoet, mailto } from "./Onderdelen";
 // Tijd. — product van Denckh. Alleen functies die in de app zijn gebouwd en lokaal getest worden als "in test" genoemd;
 // niets is al bewezen op echte kindtoestellen, dus de pagina zegt dat. Geen prijzen, geen store-links tot de apps bestaan.
 const title = "Tijd. · Minder scherm. Meer samen.";
-const description = "Tijd. helpt ouders schermtijd samen te regelen: één gezin, één abonnement, op Apple én Android. In ontwikkeling, een product van Denckh.";
+const description = "Tijd. helpt ouders schermtijd samen te regelen: één gezin, één abonnement, op Apple én Android. In ontwikkeling; testen alleen op uitnodiging. Een product van Denckh.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -42,7 +42,7 @@ const FUNCTIES: Functie[] = [
 ];
 
 const VRAGEN: [string, string][] = [
-  ["Is Tijd. al te downloaden?", "Nee. Tijd. is in ontwikkeling en wordt eerst getest binnen één gezin. Zodra de app in de App Store en Google Play staat, vind je de links hier."],
+  ["Is Tijd. al te downloaden?", "Nee. Tijd. is in ontwikkeling en wordt eerst getest binnen één gezin. Meedoen aan de test kan alleen op uitnodiging; de app zelf en de gezinsgegevens zijn besloten en niet openbaar. Zodra de app in de App Store en Google Play staat, vind je de links hier."],
   ["Werkt het op iPhone én Android?", "Dat is het doel: één gezin, ook als vader een iPhone heeft, moeder een Android-telefoon en de kinderen allebei. Instellingen die je op het ene platform wijzigt, blijven op het andere behouden. De Apple-app en de Android-app worden apart gebouwd; wat al werkt op echte kindertoestellen, melden we pas als het bewezen is."],
   ["Wat kost het?", "Eén abonnement per gezin, ongeacht het aantal toestellen en opvoeders binnen de grenzen van de app. De prijs is nog niet bepaald. Er zijn nog geen aankopen mogelijk."],
   ["Kunnen we dubbel betalen als we iPhone én Android gebruiken?", "Dat willen we uitsluiten: er is één abonnement per gezin, op welk platform het ook is afgesloten. Of dat in de praktijk sluitend is, bewijzen we met testaankopen voordat de apps verschijnen."],
@@ -62,7 +62,7 @@ export default function TijdPage() {
 
         <section className="tj-hero" aria-labelledby="tj-titel">
           <div>
-            <p className="tj-status">In ontwikkeling · nog niet in de winkels</p>
+            <p className="tj-status">In ontwikkeling · nog niet in de winkels · testen alleen op uitnodiging</p>
             <h1 id="tj-titel">Minder scherm. Meer samen.</h1>
             <p className="tj-lead">Tijd. helpt ouders om schermtijd samen te regelen: per kind en per toestel, met extra tijd en afspraken in plaats van ruzie.</p>
             <p className="tj-pos">Eén gezin. Eén abonnement. Apple én Android.</p>

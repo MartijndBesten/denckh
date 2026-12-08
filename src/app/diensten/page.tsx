@@ -5,7 +5,7 @@ import { FORM_PRICES, inclBtw } from "@/lib/prices";
 
 // Waar Denckh mee helpt, in gewone woorden. Elke categorie wijst naar echt, gerealiseerd werk (B-084); de toon is
 // meedenken eerst, maken waar het helpt (B-099).
-const description = "Een website, app of tool, terugkerend werk automatiseren, techniek en verlichting, of hulp met wat je al hebt. Denckh in Houten denkt mee voor particulieren, ondernemers, verenigingen en andere kleine initiatieven.";
+const description = "Website of webshop laten maken, een app of tool op maat, of werk automatiseren? Denckh denkt mee voor ondernemers en verenigingen in Houten en Utrecht.";
 // "€295 excl. btw (€356,95 incl.)": excl. btw voor zakelijk, incl. btw voor particulieren (B-100)
 const vanaf = (key: string) => { const p = FORM_PRICES.find((f) => f.key === key)?.price ?? 0; return `${p} excl. btw (${inclBtw(p)} incl.)`; };
 
@@ -15,7 +15,7 @@ const DIENSTEN: Dienst[] = [
   {
     id: "website",
     titel: "Websites en webshops",
-    tekst: "Een duidelijke website voor je bedrijf, vereniging of idee. Goed leesbaar op de telefoon, snel en zonder overbodige toeters. Ook een compacte webshop op een bestaand platform. Heb je al een website? Dan kijk ik ook graag of die met een paar aanpassingen duidelijker wordt.",
+    tekst: "Een duidelijke website laten maken voor je bedrijf, vereniging of idee? Goed leesbaar op de telefoon, snel en zonder overbodige toeters. Ook een compacte webshop op een bestaand platform. Heb je al een website? Dan kijk ik ook graag of die met een paar aanpassingen duidelijker wordt.",
     voorbeelden: ["een website voor een zelfstandige, vereniging of klein bedrijf", "een webshop met een geteste mobiele checkout", "een bestaande website die duidelijker moet"],
     bewijs: [{ label: "Deegh: webshop voor ambachtelijk pizzadeeg", href: "/projecten/deegh/" }, { label: "LYEV.: webshop met eigen keuzes in kleur en naam", href: "/projecten/lyev/" }, { label: "loflijn.nl: website en webshop voor een spel", href: "https://loflijn.nl" }, { label: "tclp.nl: website voor hergebruik van professionele verlichting", href: "https://tclp.nl" }],
     prijs: `website vanaf €${vanaf("website")}, webshop vanaf €${vanaf("webshop")}`,
@@ -23,7 +23,7 @@ const DIENSTEN: Dienst[] = [
   {
     id: "app",
     titel: "Apps en digitale hulpmiddelen",
-    tekst: "Een kleine app of tool die één ding goed doet. Zonder account als dat niet nodig is, en werkend op de telefoon die je al hebt. Ook een interactieve uitleg, een spel of een presentatie die je bedient kan zo'n hulpmiddel zijn.",
+    tekst: "Een kleine app of tool op maat die één ding goed doet. Zonder account als dat niet nodig is, en werkend op de telefoon die je al hebt. Ook een interactieve uitleg, een spel of een presentatie die je bedient kan zo'n hulpmiddel zijn.",
     voorbeelden: ["een app voor je vereniging, club of hobby", "een rekenhulp of keuzehulp", "een eerste werkende versie om een idee te testen"],
     bewijs: [{ label: "OKKIE.: darttrainer, gratis en zonder account", href: "/projecten/okkie/" }],
     prijs: `prototype vanaf €${vanaf("prototype")}, kleine tool vanaf €${vanaf("uitleg")}`,
@@ -53,7 +53,7 @@ const DIENSTEN: Dienst[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Diensten: website, app, automatiseren en techniek",
+  title: "Diensten: website of app laten maken, automatiseren",
   description,
   alternates: { canonical: "/diensten/" },
   openGraph: {
