@@ -4,7 +4,7 @@ import { Footer, Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "Hoe Denckh met gegevens omgaat.",
+  description: "Hoe Denckh met gegevens omgaat: welke gegevens je achterlaat via de website en het contactformulier, waarvoor ze dienen en hoe lang ze bewaard blijven.",
   alternates: { canonical: "/privacy/" },
 };
 

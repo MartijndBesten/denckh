@@ -7,7 +7,7 @@ import { PROJECTEN } from "@/lib/projecten";
 const description = "Projecten van Denckh: websites en merken, apps en software, interactieve spellen en slimme techniek. Van Raadkoord. en Bijbelreis tot Kerckh., OKKIE. en Deegh.";
 
 export const metadata: Metadata = {
-  title: "Projecten",
+  title: "Projecten: websites, apps en spellen van Denckh",
   description,
   alternates: { canonical: "/projecten/" },
   openGraph: {
