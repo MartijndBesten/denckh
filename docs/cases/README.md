@@ -16,6 +16,17 @@ Hier staat welke projecten mogelijk als case op de Denckh-site komen, wat er al 
 | Kerckh. | https://kerckh.nl | Goedgekeurd voor publicatie (naam en link), 2026-10-07, eigenaar; eigen product van Denckh | 2026-10-07 | [kerckh.md](kerckh.md) |
 | TCLP | https://tclp.nl · websiterepository van de eigenaar | Goedgekeurd voor publicatie (naam en link): toestemming opdrachtgever, doorgegeven door de eigenaar op 2026-10-23; schematisch, zonder logo of beelden | 2026-10-23 | [tclp.md](tclp.md) |
 | Preekhulp. | Privérepository `MartijndBesten/Preekhulp.` (`1ff5d6f`) | Goedgekeurd voor publicatie (naam, beelden), 2026-11-01, eigenaar; eigen product van Denckh | 2026-11-01 | [preekhulp.md](preekhulp.md) |
+| Raadkoord. | https://raadkoord.nl | Goedgekeurd voor publicatie (naam, link, eigen schermen), opdracht eigenaar 2026-12-08; eigen product | 2026-12-08 | [raadkoord.md](raadkoord.md) |
+| Bijbelreis | https://bijbelreis.nl | Goedgekeurd voor publicatie (naam, link, eigen schermen), opdracht eigenaar 2026-12-08; eigen product | 2026-12-08 | [bijbelreis.md](bijbelreis.md) |
+| Ter Plaatse | https://speelterplaatse.nl | Goedgekeurd voor publicatie als speelbare demo in ontwikkeling, opdracht eigenaar 2026-12-08; eigen product | 2026-12-08 | [ter-plaatse.md](ter-plaatse.md) |
+| lichtsturing.info | https://lichtsturing.info | Alleen het merkneutrale deel (kaart in het portfolio, geen casepagina); al eerder op Instagram | 2026-12-08 | – |
+| Lichtpaneel | eigen project thuis | Kaart met schematische vorm, zonder beelden of netwerkgegevens; al eerder op Instagram | 2026-12-08 | – |
+
+**Eén bron voor het portfolio (B-103).** De kaarten op de homepage en `/projecten/` komen uit `src/data/projecten.json`. Dat
+bestand is een export met alleen vrijgegeven velden uit de besloten projectcatalogus (private repository
+`denckh-instagram`, `node tools/catalogus.mjs export <pad>/src/data/projecten.json`). Bewerk het niet met de hand. Wat
+niet is vrijgegeven (privéprojecten, werk in afwachting van een lancering, werkgeversmateriaal) staat alleen in die
+catalogus en komt niet in deze publieke repository.
 
 Statussen: *Niet onderzocht* → *In onderzoek* → *Geverifieerd* → *Goedgekeurd voor publicatie*.
 

@@ -3,12 +3,32 @@
 Overdrachtsdocument voor de Denckh-website. Hier staan de actuele stand, alle belangrijke technische en creatieve
 beslissingen, open punten en de volgende stappen. **Bijwerken aan het eind van elke werksessie.**
 
-- Laatst bijgewerkt: 2026-11-02
+- Laatst bijgewerkt: 2026-12-08
 - Live (`main`): "begin met een punt" (B-031), ronde 2 (B-038), ronde 3 (merge `5427b8e`, B-047) en Kerckh. (B-078)
 
 ---
 
 ## Huidige stand
+
+**Denckh. 2.0: portfolio in vier soorten werk (B-103, B-104, 2026-12-08).** Opdracht eigenaar 8-12-2026. De site laat
+veel eerder zien wat Denckh maakt, met behoud van woordmerk, kleuren, typografie, de punt en de lijn.
+
+- **Hero:** onder de goedgekeurde intro één regel *websites · apps · spellen · slimme techniek*.
+- **Homepage, direct onder de hero:** *Dit maakt Denckh.* met zes uitgelichte projecten als kaarten met echte
+  schermafbeeldingen (Raadkoord., Bijbelreis, Kerckh., Ter Plaatse, LYEV., lichtsturing.info), te filteren op de vier
+  soorten werk, en een knop naar alle projecten. Deegh en TCLP blijven daaronder als lijnanimatie (*Van lijn tot vorm.*).
+- **`/projecten/`:** bovenaan alle 17 openbare projecten als kaarten met filter (*Websites & merken*, *Apps & software*,
+  *Interactieve spellen & ervaringen*, *Slimme techniek & automatisering*); daaronder de vijf uitgewerkte projecten met
+  de lijnanimatie. De losse sectie *Ook gemaakt* is opgegaan in de kaarten (`MoreWork` verwijderd).
+- **Nieuwe projectpagina's:** `/projecten/raadkoord/`, `/projecten/bijbelreis/`, `/projecten/ter-plaatse/`, elk met echte
+  beelden, vraag/oplossing/resultaat, wat Denckh maakte en een blok *zelf proberen* naar de werkende versie. Kerckh. en
+  OKKIE. kregen een breed beeld erbij; Kerckh. is beschreven als platform (niet meer alleen zaalreservering). LYEV. is
+  bijgewerkt naar de stand van PR #15 (B-095).
+- **Eén bron:** de kaarten komen uit `src/data/projecten.json`, een export uit de besloten projectcatalogus in
+  `denckh-instagram` (zie `docs/cases/README.md`). Niet met de hand bewerken.
+- **Bewust niet op de site:** Kom naar de kerk. (noindex tot de lancering met de kerken), Thuis., Tijd., Rustmoment.
+  (privé), RANK11., Denckh. Tools en al het werkgeversmateriaal.
+- **Kwaliteit:** lint, typecheck, build; e2e zie B-103.
 
 **Positionering digitale werkplaats (B-099, B-100, live sinds 2026-11-02).** Denckh als
 kleine, onafhankelijke digitale werkplaats: meedenken eerst, maken waar het helpt, soms advies om iets bestaands te
@@ -107,7 +127,7 @@ aangescherpte positionering (B-044), Loflijn-beurt verwijderd (B-045) en de inte
 | Remote | `https://github.com/MartijndBesten/denckh` |
 | Zichtbaarheid | Publiek |
 | Hoofdbranch | `main` (live) |
-| Laatste werkbranch | `claude/projecten-pagina` (B-089) |
+| Laatste werkbranch | `claude/practical-carson-jdvlmw` (B-103) |
 
 ---
 
@@ -222,6 +242,8 @@ Pas de oude regel niet aan. *Voorstel* = wacht op akkoord van de eigenaar.
 | B-100 | 2026-11-02 | **Prijzen ook inclusief btw.** Naast elk bedrag excl. btw (zakelijk) staat het bedrag incl. 21% btw (particulier), berekend in `prices.ts` (`VAT`, `inclBtw`) zodat het nooit uit de pas loopt: prijsblok en *Hoe het begint* (meta, bijv. "excl. btw · €54,45 incl. · 60 minuten"), elke vorm op `/prijzen/` (`.fp__incl`), `/diensten/` ("€295 excl. btw (€356,95 incl.)"), domeinregel (€20 excl. / €24,20 incl.), metabeschrijving `/prijzen/` en de prijslijst-PDF. `BTW_NOTE`: *Alle bedragen zijn vanafprijzen: exclusief btw voor zakelijk, met het bedrag inclusief 21% btw voor particulieren.* Bedragen excl. btw ongewijzigd. e2e: elke vorm heeft het juiste bedrag incl. btw. Sluit O-45; de juridische toets van O-37 blijft open. | Eigenaar 02-11-2026: "inclusief btw prijzen tonen". Nodig nu particulieren nadrukkelijker worden uitgenodigd (B-099). | Vast |
 | B-101 | 2026-11-02 | **Preekhulp. zelf proberen op `/preekhulp/probeer/`.** Statische, interactieve pagina met échte uitkomsten van Preekhulp 0.1 voor drie gedeelten (Genesis 31:13 doopdienst, Psalm 23:1–4 rouwdienst, Lucas 15:20), vooraf berekend in modus *verdiepen* **zonder AI en zonder externe databanken** met `scripts/demo-export.ts` uit `MartijndBesten/Preekhulp.` (commit `01ab3b8`) en als JSON meegeleverd in `public/preekhulp/voorbeelden/` (35–50 KB per gedeelte). Vijf tabbladen: tekst en grondtaal (SV, BSB, aantikbare Hebreeuwse/Griekse woorden met grondwoord, Strong, betekenis, morfologie), verbanden (berekende beweringen met openklapbaar bewijs), oude uitleg (Kanttekeningen, Calvijn, Henry; ingekort), *Wat zie ik over het hoofd?* (signalen uit het dossier + een vereenvoudigde controle van een eigen preekgedachte, volledig in de browser) en bronnen (licentie en statusladder). Productpagina: hoofdknop *Probeer Preekhulp*, proefronde als tweede actie, extra knop onder *Zo ziet het eruit*. Sitemap aangevuld. Geen server, geen AI, geen sleutel, geen invoer die de browser verlaat; geen nieuwe dependencies. Attributie onderaan de pagina (STEP CC BY 4.0, OpenBible CC BY). Het woord ‘demo’ komt op de pagina niet voor (eigenaar: "noem het ook geen demo meer"; e2e controleert dat). Bij het voorbereiden in Preekhulp gevonden en hersteld: een vals signaal bij Lucas 15:20 (themawoord ‘verre’ tegenover ‘ver’ in de SV). | Eigenaar 02-11-2026: niet alleen kunnen aanvragen, maar het zelf kunnen proberen op de site; daarna "ja" (live) en "noem het ook geen demo meer". Een live Preekhulp-server zou hosting en inlog vragen (buiten scope, O-23); een statische demo met echte, controleerbare uitkomsten kan zonder. | Vast (akkoord eigenaar 2026-11-02, live) |
 | B-102 | 2026-11-02 | **Kwetsbaarheden opgelost en O-38 opgelost.** (1) `npm audit fix`: Next.js 16.4.0 → **16.4.4** (kritiek: o.a. RCE in de image-optimalisatie bij SVG en in `use cache`; DoS bij Server Actions — voor deze statische export grotendeels niet bereikbaar, maar wel bijgewerkt), zod → **4.6.7** (hoog: geheugenuitputting). (2) 16 *moderate* meldingen via `minimatch` < 11.0.1 in de ESLint-keten (alleen ontwikkelgereedschap): opgelost met `overrides: { minimatch: ^11.0.4 }` in `package.json`; `npm audit fix --force` stelde ESLint 4 voor en is bewust niet gebruikt. ESLint gecontroleerd met een proefbestand: vindt nog steeds fouten. Resultaat: `npm audit` 0 kwetsbaarheden. (3) **O-38:** beide testfouten zaten in de test, niet in de site: *construct* scrolde het beeld tot 80% van de schermhoogte, voorbij de 4%-grens waarin de lijn gegarandeerd een schets is → nu 90%; *lyev-pagina* las een lui geladen beeld onder de vouw → nu elk beeld in beeld brengen en op laden wachten. e2e 232/232, twee keer achter elkaar. | Eigenaar 02-11-2026: "ja los alles op" na de melding van 3 Dependabot-waarschuwingen (2 kritiek, 1 hoog). | Vast (live) |
+| B-103 | 2026-12-08 | **Denckh. 2.0: portfolio als kaarten in vier soorten werk, uit één catalogus.** Nieuwe component `Portfolio` (kaarten + filter) op de homepage (zes uitgelicht, direct onder de hero) en op `/projecten/` (alle 17). Gegevens uit `src/data/projecten.json` = allowlist-export uit de besloten projectcatalogus (`denckh-instagram/projectcatalogus.json`). Drie nieuwe projectpagina's (Raadkoord., Bijbelreis, Ter Plaatse) met echte schermopnamen van 8-12 en een blok *zelf proberen*; `ProjectCase` kreeg daarvoor `breed` beeld en `probeer`. Hero: één regel met de soorten werk; de goedgekeurde intro is ongewijzigd. `MoreWork` verwijderd (inhoud staat in de kaarten). Teksten Kerckh. bijgewerkt naar platform; LYEV. naar B-095 (PR #15). | Opdracht eigenaar 8-12-2026: de site liet onvoldoende zien wat er inmiddels is gemaakt; binnen enkele seconden moet duidelijk zijn dat Denckh websites, apps, spellen en slimme techniek maakt. Eén bron voorkomt dubbele administratie met Instagram en het dashboard. | Uitgevoerd. De e2e-grens voor de mobiele hulplijn is 27 px verruimd (hint < 730, hulplijn < 440) door de extra regel in de hero. Beelden van derden niet gebruikt: Deegh, Loflijn, TCLP, Autowasdag en het anonieme werk hebben een schematische vorm. |
+| B-104 | 2026-12-08 | **Next.js 16.4.4 → 16.5.1** (`npm audit fix`). | De build stopte met een beveiligingsmelding over de geïnstalleerde versie; `npm audit` meldde zeven adviezen (matig). De site is een statische export, dus het praktische risico was klein, maar de build moet schoon blijven. | Uitgevoerd; `npm audit` 0 kwetsbaarheden. |
 
 ## Geverifieerde feiten
 
@@ -268,6 +290,9 @@ cases), O-14 (domein actief op GitHub Pages), O-31/O-32/O-33 (B-038), O-27 (B-07
 ---
 
 ## Volgende stappen
+
+0. Portfolio actueel houden: wijzig een project in de projectcatalogus (`denckh-instagram`), draai `node tools/catalogus.mjs export` naar `src/data/projecten.json` en publiceer. Na de lancering van Kom naar de kerk.: vrijgeven in de catalogus, schermen opnemen en een projectpagina toevoegen.
+0. Eigen deelbeelden (OG) per nieuwe projectpagina zijn er nog niet; ze gebruiken het algemene `og.png`.
 
 0. B-099/B-100 live controleren op `denckh.nl` en een echte iPhone; daarna eventueel `docs/structuur-en-content.md` bijwerken (nog in de oude "conceptstudio"-taal, alleen historisch).
 0. Preekhulp.: live controle op `denckh.nl/preekhulp/` op een echte iPhone; optioneel eigen deelbeeld `og-preekhulp.png`.

@@ -374,6 +374,7 @@ export function PuntStage() {
         <p className="punt__intro">
           Soms weet je niet hoe je verder moet. Of je denkt: dat moet toch slimmer kunnen? Daar denk ik graag over mee, en waar het helpt maak ik het ook.
         </p>
+        <p className="hero__maakt">websites <i /> apps <i /> spellen <i /> slimme techniek</p>
       </div>
 
       <div className="punt__zone" data-zone aria-hidden="true" />

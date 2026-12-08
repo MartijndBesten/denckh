@@ -197,7 +197,9 @@ for (const [w, h] of [[390, 844], [320, 640]]) {
   const { p, ctx, errors } = await page(browser, { width: 390, height: 844, mobile: true });
   await p.waitForTimeout(1500);
   const g = await p.locator(".punt__ghost").boundingBox(), hint = await p.locator(".punt__hint-main").boundingBox();
-  check("mobiel: compacte hulplijn, 'begin met een punt' eerder in beeld", g.height < 420 && g.y + g.height < hint.y && hint.y < 700, `h ${Math.round(g.height)}, hint ${Math.round(hint.y)}`);
+  // sinds B-103 staat onder de intro één regel met de soorten werk (ca. 27 px); de grenzen zijn daarop aangepast
+  check("hero: soorten werk direct in beeld", /websites\s+apps\s+spellen\s+slimme techniek/i.test((await p.locator(".hero__maakt").innerText()).replace(/\s+/g, " ")) && (await p.locator(".hero__maakt").boundingBox()).y < 450);
+  check("mobiel: compacte hulplijn, 'begin met een punt' eerder in beeld", g.height < 440 && g.y + g.height < hint.y && hint.y < 730, `h ${Math.round(g.height)}, hint ${Math.round(hint.y)}`);
   const before = await p.evaluate(() => scrollY);
   await drawCircle(p, true, ctx);
   await p.waitForTimeout(400);
@@ -284,6 +286,10 @@ for (const [w, h] of [[390, 844], [320, 640]]) {
   check("knop alle projecten: lijn bladert door de projecten", d0 !== (await all.locator(".all-link__line").getAttribute("d")) && (await all.locator(".all-link__now").textContent()) !== "");
   check("knop alle projecten: toegankelijke naam blijft gelijk", (await p.getByRole("link", { name: "Bekijk alle projecten →", exact: true }).count()) === 1 && (await all.locator(".all-link__now").getAttribute("aria-hidden")) === "true");
   check("homepage: geen 'Ook gemaakt' meer", (await p.locator(".more__item").count()) === 0);
+  // Dit maakt Denckh: zes uitgelichte projecten direct onder de hero, in de vier soorten werk (B-103)
+  check("homepage: zes uitgelichte projecten met echte beelden", (await p.locator("#gemaakt .pf-card").count()) === 6 && (await p.locator("#gemaakt .pf-card__beeld img").count()) === 6);
+  check("homepage: vier soorten werk als filter", (await p.locator("#gemaakt .pf__filter button").count()) === 5);
+  check("homepage: knop naar alle 17 projecten", (await p.getByRole("link", { name: "Bekijk alle 17 projecten" }).getAttribute("href")) === "/projecten/");
   const tclp = p.locator(".case--tclp");
   check("projecten: TCLP met link naar tclp.nl", (await tclp.locator("h3").textContent()) === "TCLP" && (await tclp.getByRole("link", { name: "tclp.nl" }).getAttribute("href")) === "https://tclp.nl");
   await tclp.getByRole("button", { name: "alle partijen verbonden" }).click();
@@ -293,19 +299,23 @@ for (const [w, h] of [[390, 844], [320, 640]]) {
   await ctx.close();
 }
 
-// 6a · /projecten/: het volledige openbare portfolio, met dezelfde lijnanimaties en "Ook gemaakt"
+// 6a · /projecten/: het volledige openbare portfolio als kaarten, met daaronder de lijnanimaties
 {
   const { p, ctx, errors } = await page(browser, { width: 390, height: 844, mobile: true, path: "projecten/" });
   check("projectenpagina: kop en vijf uitgewerkte projecten", (await p.locator("h1").textContent()) === "Wat er al vorm kreeg." && (await p.locator("article.case h3").allTextContents()).join(",") === "Deegh,Een koffer die zichzelf uitlegt,Loflijn,LYEV.,TCLP");
   check("projectenpagina: elk project bouwt zich op uit een lijn", (await p.locator("article.case .construct").count()) === 5);
-  const more = p.locator(".more__item"), nMore = await more.count();
-  for (let i = 0; i < nMore; i++) { await more.nth(i).scrollIntoViewIfNeeded(); await p.waitForTimeout(300); }
-  await p.waitForTimeout(1200);
-  check("ook gemaakt: vijf vormen krijgen vorm", nMore === 5 && (await p.locator(".more__details").count()) === 5, `${nMore} projecten`);
-  // alleen het openbare portfolio: precies deze vijf
-  check("ook gemaakt: precies de vijf openbare projecten", (await more.locator("h3").allTextContents()).join(",") === "Autowasdag Sionkerk,Kerckh.,OKKIE.,Een presentatie die je bedient,Een werkdag in 3D");
-  check("ook gemaakt: OKKIE. linkt naar okkiedarts.nl", (await more.filter({ hasText: "OKKIE." }).getByRole("link", { name: "Bekijk OKKIE." }).getAttribute("href")) === "https://okkiedarts.nl");
-  check("ook gemaakt: Kerckh. linkt naar kerckh.nl", (await more.filter({ hasText: "Kerckh." }).getByRole("link", { name: "Bekijk Kerckh." }).getAttribute("href")) === "https://kerckh.nl");
+  // het portfolio bovenaan: alle openbare projecten uit de export van de projectcatalogus, te filteren op soort werk (B-103)
+  const cards = p.locator(".pf-card");
+  check("portfolio: 17 projecten, Raadkoord. voorop", (await cards.count()) === 17 && (await cards.first().locator("h3").textContent()) === "Raadkoord.", `${await cards.count()} kaarten`);
+  check("portfolio: elk project heeft een beeld met alt-tekst of een vorm", (await p.locator(".pf-card__beeld img[alt]:not([alt=''])").count()) + (await p.locator(".pf-card__vorm").count()) === 17);
+  check("portfolio: geen niet-vrijgegeven projecten", !/Thuis\.|\bTijd\.|Rustmoment|RANK11|Kom naar de kerk|TRILUX|LiveLink/.test(await p.locator(".pf").innerText()));
+  await p.getByRole("button", { name: /Interactieve spellen & ervaringen/ }).click();
+  check("portfolio: filter op spellen toont Raadkoord., Ter Plaatse en de presentatie", (await cards.locator("h3").allTextContents()).join(",") === "Raadkoord.,Ter Plaatse,Een presentatie die je bedient" && (await p.getByRole("button", { name: /Interactieve spellen/ }).getAttribute("aria-pressed")) === "true");
+  await p.getByRole("button", { name: /^Alles/ }).click();
+  check("portfolio: Alles toont weer alle projecten", (await cards.count()) === 17);
+  check("portfolio: OKKIE. linkt naar de projectpagina en okkiedarts.nl", (await cards.filter({ hasText: "OKKIE." }).getByRole("link", { name: "okkiedarts.nl" }).getAttribute("href")) === "https://okkiedarts.nl" && (await cards.filter({ hasText: "OKKIE." }).getByRole("link", { name: /Bekijk het project/ }).getAttribute("href")) === "/projecten/okkie/");
+  check("portfolio: Ter Plaatse staat eerlijk als speelbare demo", (await cards.filter({ hasText: "Ter Plaatse" }).locator(".pf-card__status").textContent()) === "speelbare demo");
+  check("projectenpagina: geen losse sectie 'Ook gemaakt' meer", (await p.locator(".more__item").count()) === 0);
   check("projectenpagina: menu-item Projecten wijst hierheen", (await p.getByRole("navigation", { name: "Hoofdnavigatie" }).getByRole("link", { name: "Projecten" }).getAttribute("href")) === "/projecten/");
   const sitemap = await (await p.request.get(new URL("sitemap.xml", BASE).href)).text();
   check("projectenpagina: in de sitemap", sitemap.includes("https://denckh.nl/projecten/<"));
@@ -548,12 +558,24 @@ for (const [w, h, mobile] of [[390, 844, true], [1440, 900, false]]) {
   await p.waitForTimeout(400);
   const d0 = await all.locator(".all-link__line").getAttribute("d");
   await p.waitForTimeout(2200);
-  check("knop alle projecten, reduced motion: stilstaand, met 'en nog 8 projecten'", d0 === (await all.locator(".all-link__line").getAttribute("d")) && (await all.locator(".all-link__now").textContent()) === "en nog 8 projecten");
+  check("knop alle projecten, reduced motion: stilstaand, met 'en nog 11 projecten'", d0 === (await all.locator(".all-link__line").getAttribute("d")) && (await all.locator(".all-link__now").textContent()) === "en nog 11 projecten");
+  await ctx.close();
+}
+
+// 8f · nieuwe projectpagina's (B-103): kop, beelden, zelf proberen, sitemap
+for (const [path, kop, live] of [["projecten/raadkoord/", "Samen muziek raden,één lied tegelijk.", "https://raadkoord.nl/speel"], ["projecten/bijbelreis/", "Op reis door de Bijbel,met de kaart erbij.", "https://bijbelreis.nl"], ["projecten/ter-plaatse/", "Jij beslistter plaatse.", "https://speelterplaatse.nl/spelen"]]) {
+  const { p, ctx, errors } = await page(browser, { width: 390, height: 844, mobile: true, path });
+  check(`${path}: kop`, (await p.locator("h1").textContent()) === kop, await p.locator("h1").textContent());
+  check(`${path}: drie echte beelden met alt-tekst`, (await p.locator(".case-page__shots img[alt]:not([alt=''])").count()) === 3);
+  check(`${path}: zelf proberen linkt naar de werkende versie`, (await p.locator(".case-page__try a").getAttribute("href")) === live);
+  const sitemap = await (await p.request.get(new URL("sitemap.xml", BASE).href)).text();
+  check(`${path}: in de sitemap`, sitemap.includes(`https://denckh.nl/${path}`));
+  check(`${path}: geen console-errors`, errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
 
 // 9 · geen horizontale overflow
-for (const path of ["", "projecten/", "diensten/", "prijzen/", "projecten/lyev/"]) for (const width of [320, 390, 768, 1024, 1440]) {
+for (const path of ["", "projecten/", "diensten/", "prijzen/", "projecten/lyev/", "projecten/raadkoord/", "projecten/ter-plaatse/"]) for (const width of [320, 390, 768, 1024, 1440]) {
   const { p, ctx } = await page(browser, { width, height: 800, mobile: width < 500, path });
   const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`geen horizontale overflow op ${width}px${path ? ` (/${path})` : ""}`, ov <= 0, `${ov}px`);
@@ -563,7 +585,7 @@ for (const path of ["", "projecten/", "diensten/", "prijzen/", "projecten/lyev/"
 // 10 · interne links: elke link op elke pagina leidt naar een bestaande pagina, bestand of anker
 {
   const { p, ctx } = await page(browser);
-  const pages = ["", "projecten/", "diensten/", "prijzen/", "privacy/", "projecten/deegh/", "projecten/kerckh/", "projecten/lyev/", "projecten/okkie/", "ouderhulp/", "preekhulp/"];
+  const pages = ["", "projecten/", "diensten/", "prijzen/", "privacy/", "projecten/deegh/", "projecten/kerckh/", "projecten/lyev/", "projecten/okkie/", "projecten/raadkoord/", "projecten/bijbelreis/", "projecten/ter-plaatse/", "ouderhulp/", "preekhulp/"];
   const broken = [];
   const seen = new Set();
   for (const path of pages) {

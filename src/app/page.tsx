@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Header";
 import { DeeghCase, TclpCase } from "@/components/Cases";
+import { Portfolio } from "@/components/Portfolio";
 import { PuntStage } from "@/components/punt/PuntStage";
 import { AllProjectsLink } from "@/components/grammar/AllProjectsLink";
 import { ContactReturn } from "@/components/grammar/ContactReturn";
@@ -11,6 +12,7 @@ import { PriceLine } from "@/components/grammar/PriceLine";
 import { SettleTitle } from "@/components/grammar/SettleTitle";
 import { Werkwijze } from "@/components/grammar/Werkwijze";
 import { HOME_STOPS } from "@/lib/prices";
+import { PROJECTEN, UITGELICHT } from "@/lib/projecten";
 
 export default function Home() {
   return (
@@ -22,6 +24,15 @@ export default function Home() {
 
       <div className="shell"><InkRule note="jouw lijn" /></div>
 
+      <section className="shell work-section" id="gemaakt" aria-labelledby="gemaakt-titel">
+        <header className="projects__head">
+          <h2 id="gemaakt-titel">Dit maakt Denckh.</h2>
+          <p>Websites en merken, apps en software, spellen en slimme techniek. Geen plaatjes van plannen: dit werkt, en je kunt het zelf openen.</p>
+        </header>
+        <Portfolio projecten={UITGELICHT} titel="Soort werk" />
+        <p className="work-section__more"><Link className="ink-button" href="/projecten/">Bekijk alle {PROJECTEN.length} projecten</Link></p>
+      </section>
+
       <section className="shell story" aria-labelledby="idee-titel">
         <SettleTitle id="idee-titel" text="Van idee naar vorm." className="story__title" />
         <div className="story__text">
@@ -32,8 +43,8 @@ export default function Home() {
 
       <section className="shell projects" id="projecten" aria-labelledby="projecten-titel">
         <header className="projects__head">
-          <h2 id="projecten-titel">Wat er al vorm kreeg.</h2>
-          <p>Twee ideeën, twee soorten denken. Scroll, en kijk hoe een lijn elk project wordt.</p>
+          <h2 id="projecten-titel">Van lijn tot vorm.</h2>
+          <p>Twee ideeën van dichtbij. Scroll, en kijk hoe een lijn elk project wordt.</p>
         </header>
 
         <DeeghCase />

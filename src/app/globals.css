@@ -863,3 +863,53 @@ nav .link-draw:hover, nav .link-draw:focus-visible { background-size: 100% 6px, 
 }
 @media (max-width: 960px) { .ph .oh-start { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ph .oh-proof__row { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .ph .oh-start { grid-template-columns: 1fr; } }
+
+/* ---------------- portfolio: kaarten per soort werk (Denckh 2.0) ---------------- */
+.hero__maakt { margin: 0.9rem 0 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.hero__maakt i { display: inline-block; width: 0.36em; height: 0.36em; margin: 0 0.45em 0.12em; border-radius: 50%; background: var(--ochre); }
+@media (max-width: 420px) { .hero__maakt { font-size: 0.7rem; letter-spacing: 0.05em; margin-top: 0.6rem; } .hero__maakt i { margin-inline: 0.3em; } }
+.work-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.work-section .projects__head h2 { font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.03em; }
+.pf__filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.pf__filter button { font: inherit; font-size: 0.92rem; font-weight: 650; padding: 0.55em 1em; min-height: 2.75rem; color: var(--ink); background: transparent; border: 1.5px solid color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 999px; cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.pf__filter button span { margin-left: 0.3em; font-size: 0.78em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.pf__filter button:hover { border-color: var(--ink); }
+.pf__filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pf__filter button[aria-pressed="true"] span { color: var(--ochre); }
+.pf__filter button:focus-visible { outline: 2px solid var(--ochre-deep); outline-offset: 2px; }
+.pf__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1100px) { .pf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .pf__grid { grid-template-columns: 1fr; } }
+.pf-card { min-width: 0; }
+.pf-card__beeld { position: relative; aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 1.1rem; background: var(--paper-2); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 4px; }
+.pf-card__beeld img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform 0.6s var(--ease); }
+.pf-card a:hover .pf-card__beeld img { transform: scale(1.025); }
+.pf-card__beeld--vorm { display: grid; place-items: center; }
+.pf-card__vorm { width: 62%; height: auto; overflow: visible; }
+.pf-card__vorm path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pf-card__vorm path:first-child { stroke-width: 2; }
+.pf-card__vorm .is-accent { stroke: var(--idea); stroke-width: 2.2; }
+.pf-card__meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0 0 0.5rem; font-size: 0.74rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ochre-deep); }
+.pf-card__meta span + span { color: var(--graphite); }
+.pf-card__meta .pf-card__status { color: var(--menie); }
+.pf-card h3 { font-size: clamp(1.5rem, 2.2vw, 1.85rem); margin-bottom: 0.35rem; }
+.pf-card__kern { margin: 0 0 0.5rem; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.3; }
+.pf-card__tekst { margin: 0 0 0.8rem; color: var(--graphite); }
+.pf-card .case__links { margin: 0; }
+.work-section__more { margin-top: clamp(2rem, 4vw, 3rem); }
+/* casepagina: breed beeld naast staande telefoonschermen */
+.case-page__shots img.is-breed { width: min(100%, 46rem); }
+.case-page__try { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.6rem; margin: 0 0 2.5rem; padding: 1.3rem 1.5rem; max-width: 46rem; background: var(--night); color: var(--night-ink); border-radius: 4px; }
+.case-page__try p { margin: 0; flex: 1 1 16rem; }
+.case-page__try strong { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 560; margin-bottom: 0.2rem; }
+.case-page__try a { display: inline-block; padding: 0.75em 1.25em; background: var(--ochre); color: var(--night); font-weight: 700; text-decoration: none; border-radius: 3px; }
+.case-page__try a:hover, .case-page__try a:focus-visible { background: var(--night-ink); }
+.pf__filter b { font-weight: inherit; }
+.pf__kort { display: none; }
+@media (max-width: 700px) {
+  .pf__lang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pf__kort { display: inline; }
+  .pf__filter { gap: 0.4rem; }
+  .pf__filter button { font-size: 0.86rem; padding: 0.5em 0.85em; }
+}
+.price-page + .work-section { padding-top: 0; }

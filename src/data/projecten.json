@@ -1,0 +1,220 @@
+{
+  "_uitleg": "Gegenereerd uit de besloten projectcatalogus (denckh-instagram, tools/catalogus.mjs export). Niet met de hand bewerken.",
+  "bijgewerkt": "2026-12-08",
+  "categorieen": [
+    "Websites & merken",
+    "Apps & software",
+    "Interactieve spellen & ervaringen",
+    "Slimme techniek & automatisering"
+  ],
+  "projecten": [
+    {
+      "id": "raadkoord",
+      "naam": "Raadkoord.",
+      "categorie": "Interactieve spellen & ervaringen",
+      "soort": "eigen product",
+      "kern": "Samen muziek raden, één lied tegelijk.",
+      "tekst": "Een muziekquiz en muziekbingo voor thuis, in de kerk of op de clubavond. Iedereen doet mee op zijn eigen telefoon, met een spelcode van het grote scherm. Op het web en als app voor de iPhone.",
+      "url": "https://raadkoord.nl",
+      "pagina": "/projecten/raadkoord/",
+      "beeld": {
+        "src": "/images/projecten/raadkoord-home.webp",
+        "alt": "Startpagina van raadkoord.nl: Samen muziek raden, één lied tegelijk, met een telefoon waarop muziekquiz en muziekbingo te kiezen zijn."
+      },
+      "uitgelicht": true
+    },
+    {
+      "id": "bijbelreis",
+      "naam": "Bijbelreis",
+      "categorie": "Apps & software",
+      "soort": "eigen product",
+      "kern": "Op reis door de Bijbel, met de kaart erbij.",
+      "tekst": "Een interactieve atlas voor naast je eigen Bijbel. Volg de reizen stap voor stap op de kaart, met een tijdlijn, wie-is-wie, een speurtocht en lesroutes voor groepen. Op het web en als app voor de iPhone.",
+      "url": "https://bijbelreis.nl",
+      "pagina": "/projecten/bijbelreis/",
+      "beeld": {
+        "src": "/images/projecten/bijbelreis-home.webp",
+        "alt": "Startpagina van bijbelreis.nl: Op reis door de Bijbel, met knoppen voor verhalen, reis, wie is wie, tijdlijn, speurtocht en paspoort."
+      },
+      "uitgelicht": true
+    },
+    {
+      "id": "kerckh",
+      "naam": "Kerckh.",
+      "categorie": "Apps & software",
+      "soort": "eigen product",
+      "kern": "De mensen veranderen. De organisatie blijft.",
+      "tekst": "Een platform voor kerken. Commissies, vrijwilligers, roosters, activiteiten en zaalverhuur op één plek, zodat kennis niet verdwijnt als mensen wisselen. Elke kerk gebruikt alleen de onderdelen die ze nodig heeft.",
+      "url": "https://kerckh.nl",
+      "pagina": "/projecten/kerckh/",
+      "beeld": {
+        "src": "/images/projecten/kerckh-home.webp",
+        "alt": "Startpagina van kerckh.nl: De mensen veranderen. De organisatie blijft, met een schema van commissie, koster, rooster, activiteit en zaalverhuur rond één kerk."
+      },
+      "uitgelicht": true
+    },
+    {
+      "id": "ter-plaatse",
+      "naam": "Ter Plaatse",
+      "categorie": "Interactieve spellen & ervaringen",
+      "soort": "eigen product",
+      "kern": "Jij beslist ter plaatse, in een 3D-versie van Houten.",
+      "tekst": "Een politiespel voor het hele gezin. Meldingen komen binnen, je rijdt erheen over het echte wegennet, praat met mensen en kiest wat het beste helpt. De stad is opgebouwd uit open kaartgegevens. In ontwikkeling; de demo speel je in de browser.",
+      "status": "speelbare demo",
+      "url": "https://speelterplaatse.nl",
+      "pagina": "/projecten/ter-plaatse/",
+      "beeld": {
+        "src": "/images/projecten/terplaatse-home.webp",
+        "alt": "Startpagina van speelterplaatse.nl: Jij beslist ter plaatse, boven een nachtelijke 3D-weergave van Houten."
+      },
+      "uitgelicht": true
+    },
+    {
+      "id": "lyev",
+      "naam": "LYEV.",
+      "categorie": "Websites & merken",
+      "soort": "eigen project",
+      "kern": "Een webshop vol sparkle.",
+      "tekst": "Merkuitstraling, ontwerp en de complete webshop voor zelfgemaakte accessoires met strass. Je kiest zelf een kleur of naam, en het beheer gaat gewoon op de telefoon.",
+      "url": "https://lyev.nl",
+      "pagina": "/projecten/lyev/",
+      "beeld": {
+        "src": "/images/projecten/lyev-site.webp",
+        "alt": "Startpagina van lyev.nl: Kies jouw favoriet. Maak 'm helemaal van jou, met drie productfoto's."
+      },
+      "uitgelicht": true
+    },
+    {
+      "id": "lichtsturing",
+      "naam": "Lichtsturing.info",
+      "categorie": "Slimme techniek & automatisering",
+      "soort": "eigen project",
+      "kern": "Lichtsturing begrijpen door te zien wat er gebeurt.",
+      "tekst": "Een merkonafhankelijk kennisplatform over sensoren, daglicht, groepen en scènes. Niet alleen lezen: een werkdag speelt zich stap voor stap af in een ruimte, en je schuift zelf door de tijd.",
+      "url": "https://lichtsturing.info",
+      "beeld": {
+        "src": "/images/projecten/lichtsturing-home.webp",
+        "alt": "Startpagina van lichtsturing.info met een getekende kantoorruimte waarin een sensor iemand ziet binnenkomen en het licht aangaat."
+      },
+      "uitgelicht": true
+    },
+    {
+      "id": "okkie",
+      "naam": "OKKIE.",
+      "categorie": "Apps & software",
+      "soort": "eigen product",
+      "kern": "Een darttrainer die elke pijl telt.",
+      "tekst": "Scoretraining, 301 en 501 met uitgooi-advies, statistieken en een clubruimte. Gratis, zonder reclame en zonder account. Op het web en als app voor de iPhone.",
+      "url": "https://okkiedarts.nl",
+      "pagina": "/projecten/okkie/",
+      "beeld": {
+        "src": "/images/projecten/okkie-home.webp",
+        "alt": "Startpagina van okkiedarts.nl: Elke pijl telt. Elke training ook, met een telefoon die een score van 85 punten toont."
+      }
+    },
+    {
+      "id": "deegh",
+      "naam": "Deegh",
+      "categorie": "Websites & merken",
+      "soort": "webshop door Denckh",
+      "kern": "Van deegbol tot een plek waar je bestelt en leert hoe het werkt.",
+      "tekst": "Ontwerp en ontwikkeling van de webshop voor ambachtelijk pizzadeeg: producten, uitleg in stappen, recepten, verkooppunten en een zakelijke route.",
+      "url": "https://deegh.nl",
+      "pagina": "/projecten/deegh/",
+      "vorm": "pizza"
+    },
+    {
+      "id": "preekhulp",
+      "naam": "Preekhulp.",
+      "categorie": "Apps & software",
+      "soort": "eigen product",
+      "kern": "Onderzoek voor je preek, met bronnen die je kunt nalopen.",
+      "tekst": "Een onderzoeksassistent voor predikanten, geen preekschrijver. Bijbeltekst, grondtekst, kruisverwijzingen en historische commentaren komen samen in één dossier, met bij elke bewering de bron.",
+      "status": "proefronde",
+      "pagina": "/preekhulp/",
+      "beeld": {
+        "src": "/images/preekhulp/dossier-onderzoekslijnen.webp",
+        "alt": "Onderzoeksdossier in Preekhulp. met onderzoekslijnen en per lijn de bronnen."
+      }
+    },
+    {
+      "id": "ouderhulp",
+      "naam": "Ouderhulp.",
+      "categorie": "Apps & software",
+      "soort": "eigen product",
+      "kern": "Ouderhulp regelen zonder losse lijstjes.",
+      "tekst": "Voor basisscholen. Leerkrachten zetten een hulpvraag uit, ouders geven aan wanneer ze kunnen en de school houdt één planning over.",
+      "pagina": "/ouderhulp/",
+      "beeld": {
+        "src": "/images/ouderhulp/beheer-dashboard.webp",
+        "alt": "Werkdashboard van Ouderhulp. met openstaande hulpvragen, in een voorbeeldschool met fictieve gegevens."
+      }
+    },
+    {
+      "id": "loflijn",
+      "naam": "Loflijn",
+      "categorie": "Websites & merken",
+      "soort": "werk voor een opdrachtgever",
+      "kern": "Een spel op tafel, online uitgelegd in drie tellen.",
+      "tekst": "De website en webshop voor een muziekspel: een beurt uitgelegd in drie stappen, productinformatie en een route naar bestellen.",
+      "url": "https://loflijn.nl",
+      "vorm": "spel"
+    },
+    {
+      "id": "tclp",
+      "naam": "TCLP",
+      "categorie": "Websites & merken",
+      "soort": "werk voor een opdrachtgever",
+      "kern": "Van afvalstroom naar waardestroom.",
+      "tekst": "Verhaal en opbouw van de site, het logo verfijnd vanuit de schets van de oprichter en een beeldtaal van lijnen en punten. Gemaakt voor de telefoon, zonder cookies of trackers.",
+      "url": "https://tclp.nl",
+      "vorm": "visualisatie"
+    },
+    {
+      "id": "autowasdag",
+      "naam": "Autowasdag Sionkerk",
+      "categorie": "Websites & merken",
+      "soort": "werk voor een kerk",
+      "kern": "Een autowasdag met tijdsloten en vrijwilligers.",
+      "tekst": "Bezoekers reserveerden een tijdslot, vrijwilligers meldden zich aan en de organisatie regelde alles vanuit één beheeromgeving. Na afloop werd de site een terugblik.",
+      "url": "https://autowasdagsionkerk.nl",
+      "vorm": "agenda"
+    },
+    {
+      "id": "lichtpaneel",
+      "naam": "Lichtpaneel",
+      "categorie": "Slimme techniek & automatisering",
+      "soort": "eigen project",
+      "kern": "Het licht dimmen zonder eerst een app te zoeken.",
+      "tekst": "Een oude telefoon werd een vast scherm aan de muur, met één pagina voor het licht: tikken is aan of uit, schuiven is dimmen. Het scherm praat rechtstreeks met de huiscentrale, zonder server of cloud.",
+      "vorm": "knop"
+    },
+    {
+      "id": "demokoffer",
+      "naam": "Een koffer die zichzelf uitlegt",
+      "categorie": "Slimme techniek & automatisering",
+      "soort": "werk voor een opdrachtgever",
+      "kern": "Complexe techniek, begrijpelijk uitgelegd.",
+      "tekst": "Een demokoffer vol sensortechniek kreeg een digitale gids die je opent met een QR-code op de koffer: een verkenner, de bediening stap voor stap en een demomodus. In drie talen, ook offline. Zonder merknaam of beelden.",
+      "vorm": "demo"
+    },
+    {
+      "id": "werkdag-3d",
+      "naam": "Een werkdag in 3D",
+      "categorie": "Slimme techniek & automatisering",
+      "soort": "werk voor een opdrachtgever",
+      "kern": "Een systeem dat je ziet werken.",
+      "tekst": "Een interactief 3D-model van een kantoorgebouw dat één werkdag doorloopt. Je ziet hoe het gebouw reageert op mensen, daglicht en tijd, en je grijpt zelf in. Zonder merknaam of beelden.",
+      "vorm": "gebouw"
+    },
+    {
+      "id": "presentatie",
+      "naam": "Een presentatie die je bedient",
+      "categorie": "Interactieve spellen & ervaringen",
+      "soort": "werk voor een opdrachtgever",
+      "kern": "Een verhaal in schermen, niet in dia's.",
+      "tekst": "Een presentatie over een technisch systeem die je niet afspeelt maar bedient: hoofdstukken per onderwerp, schema's waar je doorheen klikt en een pdf om achter te laten. Zonder merknaam of beelden.",
+      "vorm": "presentatie"
+    }
+  ]
+}
