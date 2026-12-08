@@ -18,6 +18,7 @@ export default function Case() {
       title={<>Samen muziek raden,<br /><em>één lied tegelijk.</em></>}
       lead="Een muziekquiz en muziekbingo voor thuis, in de kerk of op de clubavond. Iedereen doet mee op zijn eigen telefoon."
       link={{ label: "Bekijk Raadkoord.", href: "https://raadkoord.nl" }}
+      projectId="raadkoord"
       probeer={{ titel: "Speel het zelf.", tekst: "Je begint meteen in de browser, zonder iets te installeren en zonder account.", label: "Open Raadkoord.", href: "https://raadkoord.nl/speel" }}
       shots={[
         { src: "/images/projecten/raadkoord-home.webp", alt: "Startpagina van raadkoord.nl: Samen muziek raden, één lied tegelijk, met een telefoon waarop muziekquiz en muziekbingo te kiezen zijn.", width: 1200, height: 750, breed: true },

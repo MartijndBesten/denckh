@@ -573,6 +573,20 @@ for (const [path, kop, live] of [["projecten/raadkoord/", "Samen muziek raden,é
   check(`${path}: geen console-errors`, errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
+// 8g · App Store-links uit de catalogus (gecontroleerd 08-12-2026): op de drie app-pagina's en op de portfoliokaarten
+{
+  const { p, ctx } = await page(browser, { width: 1280, height: 800, path: "projecten/" });
+  const kaart = await p.locator(".pf-card a[href^='https://apps.apple.com/nl/app/']").evaluateAll((l) => l.map((a) => a.getAttribute("href")).sort());
+  check("portfolio: drie App Store-links", kaart.length === 3 && /okkie-darttrainer\/id6829301399$/.test(kaart[1]) && /raadkoord-muziekspel\/id6831969106$/.test(kaart[2]) && /bijbelreis\/id6835958573$/.test(kaart[0]), kaart.join(" "));
+  const eerste = p.locator(".pf-card img").first();
+  check("portfolio: kaartbeeld met kleinere variant (srcset)", /-720\.webp 720w/.test((await eerste.getAttribute("srcset")) ?? ""));
+  check("portfolio: kleinere variant bestaat", (await p.request.get(new URL("images/projecten/raadkoord-home-720.webp", BASE).href)).status() === 200);
+  for (const pad of ["projecten/okkie/", "projecten/raadkoord/", "projecten/bijbelreis/"]) {
+    await p.goto(new URL(pad, BASE).href);
+    check(`${pad}: App Store-link in de kop`, (await p.locator(".case-page__header a[href^='https://apps.apple.com/nl/app/']").count()) === 1);
+  }
+  await ctx.close();
+}
 
 // 9 · geen horizontale overflow
 for (const path of ["", "projecten/", "diensten/", "prijzen/", "projecten/lyev/", "projecten/raadkoord/", "projecten/ter-plaatse/"]) for (const width of [320, 390, 768, 1024, 1440]) {

@@ -16,6 +16,7 @@ export default function OkkieCase() {
       title={<>Een darttrainer die<br /><em>elke pijl telt.</em></>}
       lead="Een handige dartsapp waarmee je je scores bijhoudt, wedstrijden speelt en ziet of je vooruitgaat. Op elke telefoon, ook offline."
       link={{ label: "Bekijk OKKIE.", href: "https://okkiedarts.nl" }}
+      projectId="okkie"
       shots={[
         { src: "/images/projecten/okkie-home.webp", alt: "Startpagina van okkiedarts.nl: Elke pijl telt. Elke training ook, met een telefoon die een score van 85 punten toont.", width: 1200, height: 750, breed: true },
         { src: "/images/projecten/okkie-training.webp", alt: "Invoerscherm van OKKIE. met gemiddelde, beurttotaal en knoppen voor double, triple en de getallen.", width: 540, height: 1015 },

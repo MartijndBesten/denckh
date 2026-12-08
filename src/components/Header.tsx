@@ -8,7 +8,7 @@ type HeaderProps = {
 export function Header({ compact = false }: HeaderProps) {
   return (
     <header className={`site-header${compact ? " site-header--compact" : ""}`}>
-      <Link className="brand-link" href="/" aria-label="denckh, naar de homepage">
+      <Link className="brand-link" href="/" aria-label="denckh. van idee naar vorm, naar de homepage">
         <Wordmark />
         <span className="brand-link__tagline" aria-hidden="true">van idee naar vorm</span>
       </Link>

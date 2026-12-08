@@ -18,6 +18,7 @@ export default function Case() {
       title={<>Op reis door de Bijbel,<br /><em>met de kaart erbij.</em></>}
       lead="Een interactieve atlas voor naast je eigen Bijbel. Je volgt de reizen stap voor stap op de kaart en ziet waar het gebeurde, hoe ver het was en wie erbij hoorde."
       link={{ label: "Bekijk Bijbelreis", href: "https://bijbelreis.nl" }}
+      projectId="bijbelreis"
       probeer={{ titel: "Begin de reis.", tekst: "De atlas opent in de browser. Je hebt geen account nodig.", label: "Open Bijbelreis", href: "https://bijbelreis.nl" }}
       shots={[
         { src: "/images/projecten/bijbelreis-home.webp", alt: "Startpagina van bijbelreis.nl: Op reis door de Bijbel, met knoppen voor verhalen, reis, wie is wie, tijdlijn, speurtocht en paspoort.", width: 1200, height: 750, breed: true },
