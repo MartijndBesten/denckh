@@ -6,6 +6,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:8711/";
+// het aantal openbare projecten volgt uit de export van de centrale projectcatalogus
+const AANTAL = JSON.parse(fs.readFileSync(new URL("../src/data/projecten.json", import.meta.url), "utf8")).projecten.length;
 const results = [];
 const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); console.log(`${ok ? "OK  " : "FAIL"} ${name}${detail ? ` · ${detail}` : ""}`); };
 
@@ -289,7 +291,7 @@ for (const [w, h] of [[390, 844], [320, 640]]) {
   // Dit maakt Denckh: zes uitgelichte projecten direct onder de hero, in de vier soorten werk (B-103)
   check("homepage: zes uitgelichte projecten met echte beelden", (await p.locator("#gemaakt .pf-card").count()) === 6 && (await p.locator("#gemaakt .pf-card__beeld img").count()) === 6);
   check("homepage: vier soorten werk als filter", (await p.locator("#gemaakt .pf__filter button").count()) === 5);
-  check("homepage: knop naar alle 17 projecten", (await p.getByRole("link", { name: "Bekijk alle 17 projecten" }).getAttribute("href")) === "/projecten/");
+  check(`homepage: knop naar alle ${AANTAL} projecten`, (await p.getByRole("link", { name: `Bekijk alle ${AANTAL} projecten` }).getAttribute("href")) === "/projecten/");
   const tclp = p.locator(".case--tclp");
   check("projecten: TCLP met link naar tclp.nl", (await tclp.locator("h3").textContent()) === "TCLP" && (await tclp.getByRole("link", { name: "tclp.nl" }).getAttribute("href")) === "https://tclp.nl");
   await tclp.getByRole("button", { name: "alle partijen verbonden" }).click();
@@ -306,13 +308,13 @@ for (const [w, h] of [[390, 844], [320, 640]]) {
   check("projectenpagina: elk project bouwt zich op uit een lijn", (await p.locator("article.case .construct").count()) === 5);
   // het portfolio bovenaan: alle openbare projecten uit de export van de projectcatalogus, te filteren op soort werk (B-103)
   const cards = p.locator(".pf-card");
-  check("portfolio: 17 projecten, Raadkoord. voorop", (await cards.count()) === 17 && (await cards.first().locator("h3").textContent()) === "Raadkoord.", `${await cards.count()} kaarten`);
-  check("portfolio: elk project heeft een beeld met alt-tekst of een vorm", (await p.locator(".pf-card__beeld img[alt]:not([alt=''])").count()) + (await p.locator(".pf-card__vorm").count()) === 17);
+  check(`portfolio: ${AANTAL} projecten, Raadkoord. voorop`, (await cards.count()) === AANTAL && (await cards.first().locator("h3").textContent()) === "Raadkoord.", `${await cards.count()} kaarten`);
+  check("portfolio: elk project heeft een beeld met alt-tekst of een vorm", (await p.locator(".pf-card__beeld img[alt]:not([alt=''])").count()) + (await p.locator(".pf-card__vorm").count()) === AANTAL);
   check("portfolio: geen niet-vrijgegeven projecten", !/Thuis\.|\bTijd\.|Rustmoment|RANK11|Kom naar de kerk|TRILUX|LiveLink/.test(await p.locator(".pf").innerText()));
   await p.getByRole("button", { name: /Interactieve spellen & ervaringen/ }).click();
   check("portfolio: filter op spellen toont Raadkoord., Ter Plaatse en de presentatie", (await cards.locator("h3").allTextContents()).join(",") === "Raadkoord.,Ter Plaatse,Een presentatie die je bedient" && (await p.getByRole("button", { name: /Interactieve spellen/ }).getAttribute("aria-pressed")) === "true");
   await p.getByRole("button", { name: /^Alles/ }).click();
-  check("portfolio: Alles toont weer alle projecten", (await cards.count()) === 17);
+  check("portfolio: Alles toont weer alle projecten", (await cards.count()) === AANTAL);
   check("portfolio: OKKIE. linkt naar de projectpagina en okkiedarts.nl", (await cards.filter({ hasText: "OKKIE." }).getByRole("link", { name: "okkiedarts.nl" }).getAttribute("href")) === "https://okkiedarts.nl" && (await cards.filter({ hasText: "OKKIE." }).getByRole("link", { name: /Bekijk het project/ }).getAttribute("href")) === "/projecten/okkie/");
   check("portfolio: Ter Plaatse staat eerlijk als speelbare demo", (await cards.filter({ hasText: "Ter Plaatse" }).locator(".pf-card__status").textContent()) === "speelbare demo");
   check("projectenpagina: geen losse sectie 'Ook gemaakt' meer", (await p.locator(".more__item").count()) === 0);
