@@ -30,13 +30,14 @@ export function TijdVoet() {
       <nav aria-label="Tijd. juridisch en contact">
         <Link href="/tijd/privacy/">Privacyverklaring</Link>
         <Link href="/tijd/voorwaarden/">Gebruiksvoorwaarden</Link>
+        <Link href="/tijd/hulp/">Hulp</Link>
         <a href={mailto("Tijd.")}>{TIJD_MAIL}</a>
         <Link href="/">denckh.nl</Link>
       </nav>
       <p className="tj-door">
         Een product van <Image src="/brand/denckh-logo-signature.svg" alt="Denckh." width={1000} height={302} />
       </p>
-      <p className="tj-note">Tijd. is in ontwikkeling en nog niet beschikbaar in de App Store of Google Play. Wat hierboven staat, beschrijft wat de app moet gaan doen; per onderdeel staat erbij hoever het is.</p>
+      <p className="tj-note">Tijd. is gratis voor iPhone en iPad en werkt bovenop Apple Schermtijd. Een Android-versie volgt later.</p>
     </footer>
   );
 }
