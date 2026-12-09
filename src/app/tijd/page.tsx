@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Kring, TijdBalk, TijdVoet, mailto } from "./Onderdelen";
 
-// Tijd. — product van Denckh. Alleen functies die in de app zijn gebouwd en lokaal getest worden als "in test" genoemd;
-// niets is al bewezen op echte kindtoestellen, dus de pagina zegt dat. Geen prijzen, geen store-links tot de apps bestaan.
+// Tijd. — product van Denckh. Eerste versie gratis voor iPhone/iPad (besluit Martijn 9-12-2026); Android later.
+// Geen store-link tot Apple de app heeft goedgekeurd; zet dan de App Store-knop om naar de echte link.
 const title = "Tijd. · Minder scherm. Meer samen.";
-const description = "Tijd. helpt ouders schermtijd samen te regelen: één gezin, één abonnement, op Apple én Android. In ontwikkeling; testen alleen op uitnodiging. Een product van Denckh.";
+const description = "Tijd. helpt ouders schermtijd samen te regelen: per kind en per toestel, met extra tijd en afspraken. Gratis voor iPhone en iPad. Een product van Denckh.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -23,7 +23,8 @@ const product = {
   "@type": "MobileApplication",
   name: "Tijd.",
   applicationCategory: "LifestyleApplication",
-  operatingSystem: "iOS, Android",
+  operatingSystem: "iOS, iPadOS",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   description,
   url: "https://denckh.nl/tijd/",
   inLanguage: "nl-NL",
@@ -42,12 +43,11 @@ const FUNCTIES: Functie[] = [
 ];
 
 const VRAGEN: [string, string][] = [
-  ["Is Tijd. al te downloaden?", "Nee. Tijd. is in ontwikkeling en wordt eerst getest binnen één gezin. Meedoen aan de test kan alleen op uitnodiging; de app zelf en de gezinsgegevens zijn besloten en niet openbaar. Zodra de app in de App Store en Google Play staat, vind je de links hier."],
-  ["Werkt het op iPhone én Android?", "Dat is het doel: één gezin, ook als vader een iPhone heeft, moeder een Android-telefoon en de kinderen allebei. Instellingen die je op het ene platform wijzigt, blijven op het andere behouden. De Apple-app en de Android-app worden apart gebouwd; wat al werkt op echte kindertoestellen, melden we pas als het bewezen is."],
-  ["Wat kost het?", "Eén abonnement per gezin, ongeacht het aantal toestellen en opvoeders binnen de grenzen van de app. De prijs is nog niet bepaald. Er zijn nog geen aankopen mogelijk."],
-  ["Kunnen we dubbel betalen als we iPhone én Android gebruiken?", "Dat willen we uitsluiten: er is één abonnement per gezin, op welk platform het ook is afgesloten. Of dat in de praktijk sluitend is, bewijzen we met testaankopen voordat de apps verschijnen."],
+  ["Is Tijd. al te downloaden?", "Tijd. is aangeboden aan de App Store. Zodra Apple de app heeft goedgekeurd, vind je hier de link. Een Android-versie volgt later."],
+  ["Wat heb ik nodig?", "Een iPhone voor de ouder en voor elk kind een iPhone of iPad met een eigen Apple-account in jullie Apple-gezin (Delen met gezin). Op het toestel van het kind geef je eenmalig toestemming voor Schermtijd en koppel je het met een code uit de app van de ouder."],
+  ["Wat kost het?", "De eerste versie is gratis: geen abonnement, geen aankopen in de app en geen advertenties."],
   ["Wat kan Apple wel en niet?", "Tijd. gebruikt Apple Schermtijd-technieken voor kinderen in jullie Apple-gezin. Wat Apple niet toestaat, kan Tijd. niet: bijvoorbeeld losse websites afsluiten buiten de lijsten die Apple ondersteunt. Per functie leggen we uit wat wel en niet kan."],
-  ["Kan mijn kind het omzeilen?", "Geen enkel hulpmiddel is waterdicht. Tijd. is ontworpen om offline, na een herstart en bij klokwijzigingen veilig terug te vallen, maar dat wordt pas op echte kindertoestellen definitief gecontroleerd. We beloven dus geen onomzeilbaar systeem."],
+  ["Kan mijn kind het omzeilen?", "Geen enkel hulpmiddel is waterdicht. Tijd. is ontworpen om offline, na een herstart en bij klokwijzigingen veilig terug te vallen. We beloven geen onomzeilbaar systeem."],
   ["Hoe gaat het met onze gegevens?", "Zo min mogelijk, alleen wat nodig is om de app te laten werken, zonder advertenties of tracking. Zie de privacyverklaring."],
   ["Kan een tweede opvoeder meedoen, ook na een scheiding?", "Ja, dat is de bedoeling: meerdere opvoeders met eigen accounts, en per opvoeder bepaal je welke kinderen die ziet en wat per kind mag."],
 ];
@@ -62,10 +62,10 @@ export default function TijdPage() {
 
         <section className="tj-hero" aria-labelledby="tj-titel">
           <div>
-            <p className="tj-status">In ontwikkeling · nog niet in de winkels · testen alleen op uitnodiging</p>
+            <p className="tj-status">Binnenkort gratis in de App Store · iPhone en iPad</p>
             <h1 id="tj-titel">Minder scherm. Meer samen.</h1>
             <p className="tj-lead">Tijd. helpt ouders om schermtijd samen te regelen: per kind en per toestel, met extra tijd en afspraken in plaats van ruzie.</p>
-            <p className="tj-pos">Eén gezin. Eén abonnement. Apple én Android.</p>
+            <p className="tj-pos">Eén gezin. Alle opvoeders. Gratis.</p>
             <div className="tj-actions">
               <a className="tj-knop" href={mailto("Tijd. testgezin", "Hallo,\n\nIk wil graag op de hoogte blijven van Tijd.\n\nMet vriendelijke groet,\n")}>Houd me op de hoogte</a>
               <Link className="tj-knop tj-knop--rand" href="#functies">Bekijk de functies</Link>
@@ -77,7 +77,7 @@ export default function TijdPage() {
         <section className="tj-sec" id="functies" aria-labelledby="tj-functies">
           <header className="tj-head">
             <h2 id="tj-functies">Wat Tijd. doet.</h2>
-            <p>Alles hieronder is in de app gebouwd en getest op een computer. Het werkt nog niet bewezen op de toestellen van kinderen; dat is de volgende stap.</p>
+            <p>Alles hieronder zit in de eerste versie voor iPhone en iPad. Tijd. werkt bovenop Apple Schermtijd; wat Apple niet toestaat, kan Tijd. niet.</p>
           </header>
           <ul className="tj-grid">
             {FUNCTIES.map((f) => (
@@ -85,7 +85,7 @@ export default function TijdPage() {
                 <span className="tj-bol" style={{ background: f.kleur }} aria-hidden="true" />
                 <h3>{f.kop}</h3>
                 <p>{f.tekst}</p>
-                <span className={`tj-badge${f.stand === "plan" ? " tj-badge--plan" : ""}`}>{f.stand === "test" ? "Gebouwd · praktijktest volgt" : "Gepland"}</span>
+                <span className={`tj-badge${f.stand === "plan" ? " tj-badge--plan" : ""}`}>{f.stand === "test" ? "In de eerste versie" : "Gepland"}</span>
               </li>
             ))}
           </ul>
@@ -108,13 +108,13 @@ export default function TijdPage() {
 
         <section className="tj-sec" aria-labelledby="tj-platform">
           <header className="tj-head">
-            <h2 id="tj-platform">Apple én Android.</h2>
-            <p>Eén backend, één gezinsaccount en één abonnement voor iPhone, iPad en Android. Onbekende instellingen van het andere platform blijven bewaard als je op het ene platform iets wijzigt.</p>
+            <h2 id="tj-platform">iPhone en iPad.</h2>
+            <p>Eén gezinsaccount voor alle toestellen. Ouders beheren alles vanaf hun eigen iPhone; elk toestel van een kind houdt eigen regels.</p>
           </header>
           <ul className="tj-grid">
-            <li className="tj-card"><h3>Apple</h3><p>iPhone en iPad via Apple Schermtijd-technieken. In ontwikkeling, nog niet getest op een echt kindertoestel.</p></li>
-            <li className="tj-card"><h3>Android</h3><p>Telefoon en tablet. In ontwikkeling door een aparte sessie van dezelfde ontwikkelaar; nog niet beschikbaar.</p></li>
-            <li className="tj-card"><h3>Eén abonnement</h3><p>Betaald via Apple of Google, geldend voor het hele gezin. Prijs volgt later; er zijn nog geen aankopen.</p></li>
+            <li className="tj-card"><h3>Apple</h3><p>iPhone en iPad via Apple Schermtijd (Delen met gezin). Het kind gebruikt een eigen Apple-account in jullie gezin.</p></li>
+            <li className="tj-card"><h3>Android</h3><p>Een Android-versie is in ontwikkeling en nog niet beschikbaar.</p></li>
+            <li className="tj-card"><h3>Gratis</h3><p>De eerste versie is gratis te downloaden en te gebruiken, zonder abonnement en zonder aankopen in de app.</p></li>
           </ul>
         </section>
 
@@ -128,7 +128,7 @@ export default function TijdPage() {
         <section className="tj-sec" aria-labelledby="tj-schermen">
           <header className="tj-head">
             <h2 id="tj-schermen">Zo ziet het eruit.</h2>
-            <p>De schermafbeeldingen komen uit de app met fictieve gezinsgegevens, zodra de eerste testversie ze heeft opgeleverd.</p>
+            <p>De schermafbeeldingen komen uit de app met fictieve gezinsgegevens en volgen zodra de App Store-versie ze heeft opgeleverd.</p>
           </header>
           <div className="tj-shots">
             {["De gezinskring: wie heeft nog tijd", "Extra tijd geven in twee tikken", "Taken en beloningen"].map((t) => (
@@ -165,10 +165,10 @@ export default function TijdPage() {
         <section className="tj-sec" id="contact" aria-labelledby="tj-contact">
           <div className="tj-paneel">
             <h2 id="tj-contact">Ondersteuning en contact.</h2>
-            <p>Vragen, een idee of zin om mee te testen? Mail naar <a className="tj-lichtlink" href={mailto("Tijd.")}>info@denckh.nl</a>. Ik reageer zelf.</p>
+            <p>Vragen of een probleem? Kijk bij <Link className="tj-lichtlink" href="/tijd/hulp/">hulp</Link> of mail naar <a className="tj-lichtlink" href={mailto("Tijd.")}>info@denckh.nl</a>. Ik reageer zelf.</p>
             <div className="tj-stores" aria-label="Beschikbaarheid">
-              <span className="tj-knop tj-knop--licht" aria-disabled="true">App Store: nog niet beschikbaar</span>
-              <span className="tj-knop tj-knop--licht" aria-disabled="true">Google Play: nog niet beschikbaar</span>
+              <span className="tj-knop tj-knop--licht" aria-disabled="true">App Store: binnenkort</span>
+              <span className="tj-knop tj-knop--licht" aria-disabled="true">Google Play: later</span>
             </div>
           </div>
         </section>
