@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Kring, TijdBalk, TijdVoet, mailto } from "./Onderdelen";
 
 // Tijd. — product van Denckh. Eerste versie gratis voor iPhone/iPad (besluit Martijn 9-12-2026); Android later.
-// Geen store-link tot Apple de app heeft goedgekeurd; zet dan de App Store-knop om naar de echte link.
+// Live in de App Store sinds 15-12-2026 (NL en BE): https://apps.apple.com/nl/app/tijd/id6843998762
 const title = "Tijd. · Minder scherm. Meer samen.";
+const APP_STORE = "https://apps.apple.com/nl/app/tijd/id6843998762";
 const description = "Tijd. helpt ouders schermtijd samen te regelen: per kind en per toestel, met extra tijd en afspraken. Gratis voor iPhone en iPad. Een product van Denckh.";
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ const FUNCTIES: Functie[] = [
 ];
 
 const VRAGEN: [string, string][] = [
-  ["Is Tijd. al te downloaden?", "Tijd. is aangeboden aan de App Store. Zodra Apple de app heeft goedgekeurd, vind je hier de link. Een Android-versie volgt later."],
+  ["Is Tijd. al te downloaden?", "Ja. Tijd. staat gratis in de App Store voor iPhone en iPad, in Nederland en België. Zoek op \"Tijd.\" of gebruik de knop op deze pagina. Een Android-versie volgt later."],
   ["Wat heb ik nodig?", "Een iPhone voor de ouder en voor elk kind een iPhone of iPad met een eigen Apple-account in jullie Apple-gezin (Delen met gezin). Op het toestel van het kind geef je eenmalig toestemming voor Schermtijd en koppel je het met een code uit de app van de ouder."],
   ["Wat kost het?", "De eerste versie is gratis: geen abonnement, geen aankopen in de app en geen advertenties."],
   ["Wat kan Apple wel en niet?", "Tijd. gebruikt Apple Schermtijd-technieken voor kinderen in jullie Apple-gezin. Wat Apple niet toestaat, kan Tijd. niet: bijvoorbeeld losse websites afsluiten buiten de lijsten die Apple ondersteunt. Per functie leggen we uit wat wel en niet kan."],
@@ -62,12 +63,12 @@ export default function TijdPage() {
 
         <section className="tj-hero" aria-labelledby="tj-titel">
           <div>
-            <p className="tj-status">Binnenkort gratis in de App Store · iPhone en iPad</p>
+            <p className="tj-status">Gratis in de App Store · iPhone en iPad</p>
             <h1 id="tj-titel">Minder scherm. Meer samen.</h1>
             <p className="tj-lead">Tijd. helpt ouders om schermtijd samen te regelen: per kind en per toestel, met extra tijd en afspraken in plaats van ruzie.</p>
             <p className="tj-pos">Eén gezin. Alle opvoeders. Gratis.</p>
             <div className="tj-actions">
-              <a className="tj-knop" href={mailto("Tijd. testgezin", "Hallo,\n\nIk wil graag op de hoogte blijven van Tijd.\n\nMet vriendelijke groet,\n")}>Houd me op de hoogte</a>
+              <a className="tj-knop" href={APP_STORE}>Download in de App Store</a>
               <Link className="tj-knop tj-knop--rand" href="#functies">Bekijk de functies</Link>
             </div>
           </div>
@@ -167,7 +168,7 @@ export default function TijdPage() {
             <h2 id="tj-contact">Ondersteuning en contact.</h2>
             <p>Vragen of een probleem? Kijk bij <Link className="tj-lichtlink" href="/tijd/hulp/">hulp</Link> of mail naar <a className="tj-lichtlink" href={mailto("Tijd.")}>info@denckh.nl</a>. Ik reageer zelf.</p>
             <div className="tj-stores" aria-label="Beschikbaarheid">
-              <span className="tj-knop tj-knop--licht" aria-disabled="true">App Store: binnenkort</span>
+              <a className="tj-knop tj-knop--licht" href={APP_STORE}>Download in de App Store</a>
               <span className="tj-knop tj-knop--licht" aria-disabled="true">Google Play: later</span>
             </div>
           </div>
