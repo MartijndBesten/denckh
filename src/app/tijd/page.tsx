@@ -55,7 +55,7 @@ const VRAGEN: [string, string][] = [
   ["Wat kost het?", "De eerste versie is gratis: geen abonnement, geen aankopen in de app en geen advertenties."],
   ["Wat kan Apple wel en niet?", "Tijd. gebruikt Apple Schermtijd-technieken voor kinderen in jullie Apple-gezin. Wat Apple niet toestaat, kan Tijd. niet: bijvoorbeeld losse websites afsluiten buiten de lijsten die Apple ondersteunt. Per functie leggen we uit wat wel en niet kan."],
   ["Kan mijn kind het omzeilen?", "Geen enkel hulpmiddel is waterdicht. Tijd. is ontworpen om offline, na een herstart en bij klokwijzigingen veilig terug te vallen. We beloven geen onomzeilbaar systeem."],
-  ["Hoe betrouwbaar is versie 1.0?", "Tijd. is net verschenen. De regels en berekeningen zijn uitgebreid getest; hoe goed de afscherming op echte toestellen van kinderen werkt, testen we nog in de praktijk. Gebruik je al een ander hulpmiddel voor schermtijd, houd dat dan aan tot je zelf hebt gezien dat Tijd. bij jullie werkt. Zonder gekozen apps sluit Tijd. niets af."],
+  ["Hoe betrouwbaar is versie 1.0?", "Tijd. is net verschenen. Koppelen, regels, extra tijd vragen en geven werken; het daadwerkelijk afsluiten van apps op echte toestellen van kinderen is in onze eigen praktijktest nog niet bewezen. Daar werken we aan in de volgende update. Gebruik je al een ander hulpmiddel voor schermtijd, houd dat dan aan tot je zelf hebt gezien dat Tijd. bij jullie apps afsluit."],
   ["Hoe gaat het met onze gegevens?", "Zo min mogelijk, alleen wat nodig is om de app te laten werken, zonder advertenties of tracking. Zie de privacyverklaring."],
   ["Kan een tweede opvoeder meedoen, ook na een scheiding?", "Ja, dat is de bedoeling: meerdere opvoeders met eigen accounts, en per opvoeder bepaal je welke kinderen die ziet en wat per kind mag."],
 ];
@@ -85,7 +85,7 @@ export default function TijdPage() {
         <section className="tj-sec" id="functies" aria-labelledby="tj-functies">
           <header className="tj-head">
             <h2 id="tj-functies">Wat Tijd. doet.</h2>
-            <p>Deze functies zitten in versie 1.0 voor iPhone en iPad. Ze zijn getest met voorbeeldgegevens; de praktijktest op echte toestellen van kinderen loopt nog. Tijd. werkt bovenop Apple Schermtijd; wat Apple niet toestaat, kan Tijd. niet.</p>
+            <p>Deze functies zitten in versie 1.0 voor iPhone en iPad. Ze zijn getest met voorbeeldgegevens. Het daadwerkelijk afsluiten van apps op echte toestellen van kinderen is nog niet bewezen; daar werken we aan in de volgende update. Tijd. werkt bovenop Apple Schermtijd; wat Apple niet toestaat, kan Tijd. niet.</p>
           </header>
           <ul className="tj-grid">
             {FUNCTIES.map((f) => (

@@ -19,7 +19,7 @@ const STAPPEN: [string, string][] = [
   ["Een toestel ontkoppelen", "Open bij het kind het toestel en kies Ontkoppelen. Het toestel verliest dan de regels van Tijd."],
   ["Account verwijderen", "Gezin → Account → Account verwijderen. Alleen de hoofdouder kan het gezin verwijderen; alle gegevens worden direct gewist."],
   ["Apps voor een budget kiezen", "Welke apps bij een budget of groep horen, kies je op het toestel van je kind zelf: Apps → Apps beheren (ouder), na ontgrendelen door een ouder. Apple geeft die keuze niet door aan je eigen telefoon. Zonder gekozen apps sluit Tijd. niets af."],
-  ["Het werkt niet zoals verwacht", "Controleer op het toestel van je kind of Schermtijd aan staat (Instellingen → Schermtijd), of er apps gekozen zijn en of het toestel internet heeft. Tijd. 1.0 is nieuw: houd een ander hulpmiddel voor schermtijd aan tot je hebt gezien dat het bij jullie werkt. Lukt het niet, mail ons met het type toestel en wat je ziet."],
+  ["Het werkt niet zoals verwacht", "Controleer op het toestel van je kind of Schermtijd aan staat (Instellingen → Schermtijd), of er apps gekozen zijn en of het toestel internet heeft. Het toestel van je kind moet een kinderaccount in jullie Apple-gezin gebruiken; met een volwassen Apple-account kan Apple geen toestemming voor Schermtijd geven. Tijd. 1.0 is nieuw en het afsluiten van apps is op echte toestellen nog niet bewezen: houd een ander hulpmiddel voor schermtijd aan tot je hebt gezien dat het bij jullie werkt. Lukt het niet, mail ons met het type toestel en wat je ziet."],
 ];
 
 export default function TijdHulp() {
