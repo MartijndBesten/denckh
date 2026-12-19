@@ -37,18 +37,25 @@ type Functie = { kleur: string; kop: string; tekst: string; stand: "test" | "pla
 const FUNCTIES: Functie[] = [
   { kleur: "var(--tj-k1)", kop: "Dag- en weekbudget per toestel", tekst: "Elk toestel van elk kind heeft eigen regels. Een iPhone en een iPad lopen niet door elkaar.", stand: "test" },
   { kleur: "var(--tj-k2)", kop: "Extra tijd en tijdelijke vrijgave", tekst: "Met een paar tikken geef je 15 minuten extra, tot een tijdstip of de rest van de dag. Kinderen vragen zelf om extra tijd.", stand: "test" },
-  { kleur: "var(--tj-k3)", kop: "Eigen budget voor een app", tekst: "Voor een app of groep die extra aandacht vraagt, zoals WhatsApp of games, stel je een apart budget in.", stand: "test" },
+  { kleur: "var(--tj-k3)", kop: "Eigen budget voor een app", tekst: "Voor apps die extra aandacht vragen, zoals WhatsApp, YouTube of games, stel je een apart budget in (tot vijf per toestel). Welke apps erbij horen, kies je op het toestel van je kind.", stand: "test" },
   { kleur: "var(--tj-k4)", kop: "Modi: huiswerk en nachtrust", tekst: "Sluit groepen apps af op vaste momenten, bijvoorbeeld tijdens huiswerk of 's nachts. Een modus maakt de regels alleen strenger.", stand: "test" },
   { kleur: "var(--tj-k5)", kop: "Oudermodus", tekst: "Gebruik het toestel van je kind zelf, met je eigen pincode, zonder dat het van het budget van je kind afgaat. Het stopt vanzelf.", stand: "test" },
   { kleur: "var(--tj-zon)", kop: "Taken en schermtijdbeloning", tekst: "Een taak levert extra minuten op zodra jij akkoord geeft. Geen dubbele beloning bij dubbel tikken.", stand: "test" },
 ];
 
+const SCHERMEN: [string, string, string][] = [
+  ["tijd-ouder-vandaag", "De gezinskring: wie heeft nog tijd", "Scherm Vandaag van de ouder: vier kinderen in een kring rond de zon, een aanvraag om 15 minuten en de tijd per toestel."],
+  ["tijd-extra-tijd", "Extra tijd geven in een paar tikken", "Per toestel extra tijd geven: knoppen voor 5 tot 60 minuten, andere tijd of vrijgeven."],
+  ["tijd-kind-vandaag", "Het kind ziet hoeveel tijd er nog is", "Scherm van het kind: nog 1 uur 25, genoeg tot ongeveer 15.00, met een knop om extra tijd te vragen."],
+];
+
 const VRAGEN: [string, string][] = [
-  ["Is Tijd. al te downloaden?", "Ja. Tijd. staat gratis in de App Store voor iPhone en iPad, in Nederland en België. Zoek op \"Tijd.\" of gebruik de knop op deze pagina. Een Android-versie volgt later."],
+  ["Is Tijd. al te downloaden?", "Ja. Tijd. staat gratis in de App Store voor iPhone en iPad, in Nederland en België. Zoek op \"Tijd.\" of gebruik de knop op deze pagina. Er is nog geen Android-versie."],
   ["Wat heb ik nodig?", "Een iPhone voor de ouder en voor elk kind een iPhone of iPad met een eigen Apple-account in jullie Apple-gezin (Delen met gezin). Op het toestel van het kind geef je eenmalig toestemming voor Schermtijd en koppel je het met een code uit de app van de ouder."],
   ["Wat kost het?", "De eerste versie is gratis: geen abonnement, geen aankopen in de app en geen advertenties."],
   ["Wat kan Apple wel en niet?", "Tijd. gebruikt Apple Schermtijd-technieken voor kinderen in jullie Apple-gezin. Wat Apple niet toestaat, kan Tijd. niet: bijvoorbeeld losse websites afsluiten buiten de lijsten die Apple ondersteunt. Per functie leggen we uit wat wel en niet kan."],
   ["Kan mijn kind het omzeilen?", "Geen enkel hulpmiddel is waterdicht. Tijd. is ontworpen om offline, na een herstart en bij klokwijzigingen veilig terug te vallen. We beloven geen onomzeilbaar systeem."],
+  ["Hoe betrouwbaar is versie 1.0?", "Tijd. is net verschenen. De regels en berekeningen zijn uitgebreid getest; hoe goed de afscherming op echte toestellen van kinderen werkt, testen we nog in de praktijk. Gebruik je al een ander hulpmiddel voor schermtijd, houd dat dan aan tot je zelf hebt gezien dat Tijd. bij jullie werkt. Zonder gekozen apps sluit Tijd. niets af."],
   ["Hoe gaat het met onze gegevens?", "Zo min mogelijk, alleen wat nodig is om de app te laten werken, zonder advertenties of tracking. Zie de privacyverklaring."],
   ["Kan een tweede opvoeder meedoen, ook na een scheiding?", "Ja, dat is de bedoeling: meerdere opvoeders met eigen accounts, en per opvoeder bepaal je welke kinderen die ziet en wat per kind mag."],
 ];
@@ -78,7 +85,7 @@ export default function TijdPage() {
         <section className="tj-sec" id="functies" aria-labelledby="tj-functies">
           <header className="tj-head">
             <h2 id="tj-functies">Wat Tijd. doet.</h2>
-            <p>Alles hieronder zit in de eerste versie voor iPhone en iPad. Tijd. werkt bovenop Apple Schermtijd; wat Apple niet toestaat, kan Tijd. niet.</p>
+            <p>Deze functies zitten in versie 1.0 voor iPhone en iPad. Ze zijn getest met voorbeeldgegevens; de praktijktest op echte toestellen van kinderen loopt nog. Tijd. werkt bovenop Apple Schermtijd; wat Apple niet toestaat, kan Tijd. niet.</p>
           </header>
           <ul className="tj-grid">
             {FUNCTIES.map((f) => (
@@ -86,7 +93,7 @@ export default function TijdPage() {
                 <span className="tj-bol" style={{ background: f.kleur }} aria-hidden="true" />
                 <h3>{f.kop}</h3>
                 <p>{f.tekst}</p>
-                <span className={`tj-badge${f.stand === "plan" ? " tj-badge--plan" : ""}`}>{f.stand === "test" ? "In de eerste versie" : "Gepland"}</span>
+                <span className={`tj-badge${f.stand === "plan" ? " tj-badge--plan" : ""}`}>{f.stand === "test" ? "In versie 1.0" : "Gepland"}</span>
               </li>
             ))}
           </ul>
@@ -114,7 +121,7 @@ export default function TijdPage() {
           </header>
           <ul className="tj-grid">
             <li className="tj-card"><h3>Apple</h3><p>iPhone en iPad via Apple Schermtijd (Delen met gezin). Het kind gebruikt een eigen Apple-account in jullie gezin.</p></li>
-            <li className="tj-card"><h3>Android</h3><p>Een Android-versie is in ontwikkeling en nog niet beschikbaar.</p></li>
+            <li className="tj-card"><h3>Android</h3><p>Er is nog geen Android-versie.</p></li>
             <li className="tj-card"><h3>Gratis</h3><p>De eerste versie is gratis te downloaden en te gebruiken, zonder abonnement en zonder aankopen in de app.</p></li>
           </ul>
         </section>
@@ -129,12 +136,13 @@ export default function TijdPage() {
         <section className="tj-sec" aria-labelledby="tj-schermen">
           <header className="tj-head">
             <h2 id="tj-schermen">Zo ziet het eruit.</h2>
-            <p>De schermafbeeldingen komen uit de app met fictieve gezinsgegevens en volgen zodra de App Store-versie ze heeft opgeleverd.</p>
+            <p>Schermafbeeldingen uit versie 1.0, in de demomodus met een verzonnen gezin.</p>
           </header>
           <div className="tj-shots">
-            {["De gezinskring: wie heeft nog tijd", "Extra tijd geven in twee tikken", "Taken en beloningen"].map((t) => (
-              <figure className="tj-shot" key={t}>
-                <div className="tj-shot__frame">Schermafbeelding volgt</div>
+            {SCHERMEN.map(([src, t, alt]) => (
+              <figure className="tj-shot" key={src}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- statische export, vaste afmetingen */}
+                <img className="tj-shot__img" src={`/images/tijd/${src}.webp`} alt={alt} width={540} height={1173} loading="lazy" />
                 <figcaption>{t}</figcaption>
               </figure>
             ))}
@@ -169,7 +177,7 @@ export default function TijdPage() {
             <p>Vragen of een probleem? Kijk bij <Link className="tj-lichtlink" href="/tijd/hulp/">hulp</Link> of mail naar <a className="tj-lichtlink" href={mailto("Tijd.")}>info@denckh.nl</a>. Ik reageer zelf.</p>
             <div className="tj-stores" aria-label="Beschikbaarheid">
               <a className="tj-knop tj-knop--licht" href={APP_STORE}>Download in de App Store</a>
-              <span className="tj-knop tj-knop--licht" aria-disabled="true">Google Play: later</span>
+              <span className="tj-knop tj-knop--licht" aria-disabled="true">Google Play: nog niet</span>
             </div>
           </div>
         </section>

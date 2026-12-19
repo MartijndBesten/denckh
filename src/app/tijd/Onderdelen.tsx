@@ -37,7 +37,7 @@ export function TijdVoet() {
       <p className="tj-door">
         Een product van <Image src="/brand/denckh-logo-signature.svg" alt="Denckh." width={1000} height={302} />
       </p>
-      <p className="tj-note">Tijd. is gratis voor iPhone en iPad en werkt bovenop Apple Schermtijd. Een Android-versie volgt later.</p>
+      <p className="tj-note">Tijd. is gratis voor iPhone en iPad en werkt bovenop Apple Schermtijd. Er is nog geen Android-versie.</p>
     </footer>
   );
 }
